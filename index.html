@@ -120,7 +120,7 @@ function blocks(lines){
  if(c=='%'||c=='=')buf.push(v);else s+=c=='#'?`<h3>${v}</h3>`:c=='~'?'<div class=diagram>'+G[v]+'</div>':c=='!'?txt('<b>易错点　</b>'+v,'warn'):c=='>'?txt('<b>英文表达　</b>'+v,'eng'):txt(l)}
  flush();return s
 }
-const pdf=(k,p=1,lab='')=>`<a class="tag" href="../${encodeURI(S[k][0])}#page=${p}" target="_blank" rel="noopener">${lab||k+' · p.'+p} ↗</a>`;
+const pdf=(k,p=1,lab='')=>`<a class="tag" href="./sources/${encodeURI(S[k][0])}#page=${p}" target="_blank" rel="noopener">${lab||k+' · p.'+p} ↗</a>`;
 const citations=l=>l.refs.map(r=>{let [k,p]=r.split(':');return pdf(k,p.split('-')[0],k+' · p.'+p)}).join('')+(R[l.id]||[]).map(([name,url])=>`<a class="tag" href="${url}" target="_blank" rel="noopener">${name} ↗</a>`).join('');
 function item(l){let done=db.done.includes(l.id),cnt=Q.filter(q=>q.l==l.id).length;
 return `<a href="#lesson/${l.id}" data-lesson class="lesson"><span class="num ${done?'checked':''}">${done?'✓':n2(l.id)}</span><div><strong>${l.t}</strong><small>${l.en}</small></div><span class="badge">${cnt?cnt+' 小问':'讲义拓展'}</span><span class="arrow" aria-hidden="true">→</span></a>`}
