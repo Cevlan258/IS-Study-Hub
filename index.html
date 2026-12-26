@@ -99,11 +99,49 @@ nav a{min-height:40px}
 .cg-check{padding:16px;background:#edf4ef;border-left:3px solid var(--teal);margin:16px 0}
 .cg-check summary{cursor:pointer;color:var(--teal);font-weight:600}
 .cg .refs{gap:12px;flex-wrap:wrap}
+.read .head{margin:8px 0 0;padding:12px 0 4px;border:0}
+.read .head h1{font-size:clamp(24px,3vw,32px);margin:4px 0 8px}
+.read .head p:empty{display:none}
+.lessonBar{display:flex;gap:24px;border-bottom:1px solid var(--line);margin:0 0 24px}
+.lessonBar a{font-size:15px;line-height:24px;color:var(--mut);padding:8px 0;border-bottom:3px solid transparent}
+.lessonBar a[aria-current]{color:var(--teal);border-color:currentColor}
+.read .simp{line-height:1.8;overflow-wrap:anywhere}
+.read .simp h2{font-size:clamp(20px,2vw,24px);margin:0 0 8px;line-height:1.5}
+.read .simp .take{font-size:1.04em;margin:0;color:#135e55}
+.read article .simp h3{font-size:18px;margin:24px 0 16px;color:var(--ink)}
+.simp ol{list-style:none;counter-reset:brief;padding:0}
+.simp li{position:relative;counter-increment:brief;padding:0 0 0 40px;margin:0 0 16px}
+.simp li:before{content:counter(brief);position:absolute;left:0;top:2px;width:28px;line-height:28px;text-align:center;border-radius:50%;background:#e5efe9;color:#155951;font-size:15px;font-weight:600}
+.read .simp li p{margin:0;color:#354d4a}
+.read .simp .pit{border-left:3px solid #b9833d;padding-left:12px;font-size:.94em;margin:20px 0}
+.simp .pit b{color:#7c4d15;margin-right:12px}
+.tryOne{background:#f1f5f0;border-radius:12px;padding:16px 20px}
+.read .tryOne p{margin:4px 0 8px}
+.tryOne summary{color:var(--teal);font-weight:600;cursor:pointer;font-size:15px}
+.linksBrief,.briefDL,.miniLinks{display:flex;align-items:center;gap:8px 20px;flex-wrap:wrap;font-size:15px}
+.linksBrief{margin:24px 0;border-bottom:1px solid var(--line);padding-bottom:20px}
+.miniLinks a{border-bottom:1px solid var(--line);padding:6px 0}
+.briefDL{justify-content:space-between;margin:12px 0}
+.briefDL a:last-child{font-size:14px}
+.read .asideNotes{margin-bottom:16px;padding:12px 20px}
+.skim{color:#12594e;border-left:3px solid #75a99c;padding:4px 12px;margin-bottom:16px;line-height:1.7}
+.skim b{display:block}
+.read .cg-part .cg-body p{line-height:1.85}
+.cg-body p+p{margin-top:12px}
+@media(max-width:520px){.lessonBar{gap:20px;margin-bottom:16px}.lessonBar a{font-size:14px}.read .simp li{padding-left:32px}.simp li:before{width:24px;line-height:24px}.tryOne{padding:12px}.read .head{margin-top:4px}.linksBrief{gap:12px;font-size:14px}}
+
+ .simp .take,.simp h2{text-wrap:balance}.simp p{text-wrap:pretty}.read .simp .take{text-wrap:balance}.read .simp h3{line-height:1.55}
+.quickStrip{margin:20px 0;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:12px 0}
+.quickStrip div{padding:0 12px;text-align:center}
+.quickStrip div+div{border-left:1px solid var(--line)}
+.quickStrip dt{font-size:14px;color:#506965}
+.quickStrip dd{margin:4px 0 0;font-weight:600;font-size:16px;color:var(--teal)}
+@media(max-width:580px){.quickStrip{display:block}.quickStrip div{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border:0!important;padding:4px}.quickStrip dd{margin:0;text-align:right;font-size:15px}.quickStrip dt{text-align:left}}
 </style></head>
 <body><header><div class="wrap bar"><a href="#home" class="brand"><svg viewBox="0 0 40 44" width="34" aria-hidden="true"><path fill="#12574e" d="M20 0 38 7V21Q36 35 20 43 4 35 2 21V7Z"/><path fill="none" stroke="#fff9e9" stroke-width="3" d="m10 15 10 5 10-5M10 22l10 5 10-5M20 20v12"/><path fill="#f6bd70" d="m20 7 6 3-6 3-6-3Z"/></svg>IS 研习室</a>
 <nav><a href="#home">学习路线</a><a href="#exam">历年真题</a><a href="#lab">计算练习</a><a href="#practice">模拟与小测</a><a href="#quiz">自测本</a><a href="#refs">资料库</a></nav>
 <button id="search" class="soft"><svg viewBox="0 0 24 24" width="17" fill="none" stroke="currentColor" stroke-width="2.3"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg> 搜索 <kbd>/</kbd></button></div></header>
-<main id="app" class="wrap"></main><footer class="wrap"><span>UESTC 4036　/　INFORMATION SECURITY</span><a href="信息安全_复习笔记.pdf">打开 PDF 笔记 ↗</a></footer>
+<main id="app" class="wrap"></main><footer class="wrap"><span>UESTC 4036　/　INFORMATION SECURITY</span><a href="信息安全_一讲一页.pdf">打开简明笔记 ↗</a></footer>
 <dialog><div class="row"><input id="term" aria-label="搜索知识点和真题" placeholder="试试 PBFT、换位、2024 或 3b(ii)…"><button id="close">关闭</button></div><div id="results"></div></dialog>
 <template id="art"><svg aria-hidden="true" viewBox="0 0 460 296" fill="none" xmlns="http://www.w3.org/2000/svg">
 <defs>
@@ -135,7 +173,7 @@ function blocks(lines){
  if(c=='%'||c=='=')buf.push(v);else s+=c=='#'?`<h3>${v}</h3>`:c=='~'?'<div class=diagram>'+G[v]+'</div>':c=='!'?txt('<b>易错点　</b>'+v,'warn'):c=='>'?txt('<b>英文表达　</b>'+v,'eng'):txt(l)}
  flush();return s
 }
-const pdf=(k,p=1,lab='')=>`<a class="tag" href="./sources/${encodeURI(S[k][0])}#page=${p}" target="_blank" rel="noopener">${lab||k+' · p.'+p} ↗</a>`;
+const pdf=(k,p=1,lab='')=>`<a class="tag" href="${location.protocol==="file:"&&decodeURI(location.pathname).endsWith("/index-简明版.html")?"../":"./sources/"}${encodeURI(S[k][0])}#page=${p}" target="_blank" rel="noopener">${lab||k+' · p.'+p} ↗</a>`;
 const citations=l=>l.refs.map(r=>{let [k,p]=r.split(':');return pdf(k,p.split('-')[0],k+' · p.'+p)}).join('')+(R[l.id]||[]).map(([name,url])=>`<a class="tag" href="${url}" target="_blank" rel="noopener">${name} ↗</a>`).join('');
 function item(l){let done=db.done.includes(l.id),cnt=Q.filter(q=>q.l==l.id).length;
 return `<a href="#lesson/${l.id}" data-lesson class="lesson"><span class="num ${done?'checked':''}">${done?'✓':n2(l.id)}</span><div><strong>${l.t}</strong><small>${l.en}</small></div><span class="badge">${cnt?cnt+' 小问':'讲义拓展'}</span><span class="arrow" aria-hidden="true">→</span></a>`}
@@ -331,7 +369,7 @@ function home(){
  <div class="panel focus deepHome"><small>安全基础　/　三年 Q1(a)</small><h3>从事件判断到风险排序</h3><a href="#lesson/1/4">2023　CIA 逐项判断 <span>15 分</span></a><a href="#lesson/2/9">2024　风险与整改 <span>20 分</span></a><a href="#lesson/2/11">2025　六列风险表 <span>20 分</span></a><a href="#lesson/2/16">闭卷练习 · 三道变式 <span>→</span></a></div><div class="panel focus"><small>EXAM MAP　/　三卷对照</small><h3>从 50 分看复习重点</h3><p>三套卷的 Q3、Q4 都各占 25 分。2025 新增六层结构、Merkle 树与算力集中判断。</p><a href="#exam/2025">2025 年卷 · 24 小问 <span>→</span></a><p>按题回到讲义：</p>
  <a href="#lesson/12">12　账本与权限 <span>→</span></a><a href="#lab/pow">14　PoW 数据辨错 <span>→</span></a><a href="#lesson/16">16　Paxos 时序图 <span>→</span></a><a href="#lesson/18">18　频谱共享设计 <span>→</span></a></div>
  <div class="panel plan"><h3>三轮复习法</h3><p><b>第一轮 · 先理解</b><br>学 01–02 和 12–18，闭卷说清 CIA 三问，再画 Paxos。</p><p><b>第二轮 · 动笔算</b><br>回到 03–11，做列换位、Feistel、LCG，手画 EAP。</p><p><b>第三轮 · 按卷练</b><br>先独立答英文原卷，再按概念、算术、漏条件归类错因。</p><a href="#quiz/wrong">复习待订正题 →</a></div>
- <a class="panel link" href="信息安全_复习笔记.pdf"><b>三年版复习笔记</b><span>PDF ↗</span></a></aside></div>`}
+ <div class="panel asideNotes">${briefDownload}</div><a class="panel link" href="信息安全_复习笔记.pdf"><b>三年版复习笔记</b><span>PDF ↗</span></a></aside></div>`}
 function test(t,again=false){let pick=again?undefined:db.picks[t.id],done=pick!==undefined;
 return `<div class="test" id="t${t.id}"><small>自测 ${n2(t.id+1)}　·　<a href="#lesson/${t.l}">第 ${n2(t.l)} 讲</a></small><h4>${t.t}</h4>${t.opts.map((o,i)=>`<button class="opt ${done?(i==t.ans?'yes':i==pick?'no':''):''}" data-pick="${t.id},${i}" ${done?'disabled':''}>${'ABC'[i]}　${o} ${done&&i===pick?' · 你的选择':''}</button>`).join('')}
  ${done?`<p class="${pick===t.ans?'eng':'warn'}">${pick===t.ans?'答对了':'再想想，答案是 '+'ABC'[t.ans]}。${t.why}</p><button data-again="${t.id}">重新作答</button>`:''}</div>`}
@@ -741,19 +779,784 @@ function cipherGuide(i){
  const list=cipherNotes.filter(x=>x.l===i);
  if(!list.length)return '';
  return `<section class="cg"><div class="spread"><h3>原理精讲</h3><small>${list.length} 节 · 含逐步算例</small></div>
- ${list.map((x,j)=>`<details id="deep${x.id}" class="cg-part" ${!j?'open':''}><summary><span>${n2(j+1)}</span>${x.t}</summary>
- <div class="cg-body">${blocks(x.b)}<div class="cg-check"><b>停下来想一想</b><p>${x.q}</p><details><summary>查看推理</summary><p>${x.a}</p></details></div>
+ ${list.map((x,j)=>`<details id="deep${x.id}" class="cg-part" ><summary><span>${n2(j+1)}</span>${x.t}</summary>
+ <div class="cg-body"><div class="skim"><b>${shortKey(x)[1]}</b>${shortKey(x)[2]}</div>${blocks(x.b)}<div class="cg-check"><b>停下来想一想</b><p>${x.q}</p><details><summary>查看推理</summary><p>${x.a}</p></details></div>
  <div class="refs">${pdf('S'+(i===7?6:i===8?7:i),x.p,'课件原文 · p.'+x.p)}<a href="#lesson/${i}/${x.id}">本节链接</a></div></div></details>`).join('')}
  <div class="refs">${i===7?'<a href="#lesson/8">继续学公钥加密与协商 →</a>':''}${i===8?'<a href="#lesson/6">回顾对称加密模式</a>':''}
  ${({5:'<a href="https://csrc.nist.gov/pubs/fips/197/final">AES 标准 FIPS 197 ↗</a>',6:'<a href="https://csrc.nist.gov/pubs/sp/800/38/a/final">工作模式 ↗</a> <a href="https://csrc.nist.gov/pubs/sp/800/38/d/final">GCM 标准 ↗</a>',8:'<a href="https://www.rfc-editor.org/rfc/rfc8017.html">RSA 编码规范 ↗</a>'})[i]||''}</div></section>`
 }
 
-function lesson(i){let l=L[i-1]; db.last=i;save();let related=Q.filter(q=>q.l==i),task=toolFor[i];
-return `<div class="layout read"><article class="panel"><a class="back" href="#home">← 学习路线　/　${stages[phase(i)]}</a>${head(n2(i)+'　·　'+l.en,l.t,l.intro)}${i<=2?deepMenu(i):""}${cipherGuide(i)}${i>=3&&i<=8?"<h3>本讲速记与复习</h3>":""}${blocks(l.b)}${X[i]?'<details class="extra"><summary>讲义加练　·　'+X[i].t+'</summary>'+blocks(X[i].b)+'</details>':''}
+const quickData=[
+ {
+  "q": "成绩被偷看、被改、查不到，区别在哪？",
+  "core": "先看谁有权限，再判断损失的是保密性、完整性还是可用性。",
+  "scene": "成绩单出了三件事",
+  "steps": [
+   [
+    "谁看到了",
+    "同学看了你的成绩，哪怕只看一眼，信息也给了无权看到的人。这是保密性（C）受损。"
+   ],
+   [
+    "内容变了吗",
+    "有人把 78 分改成 87 分。即使没人偷看，记录也不再可信，这是完整性（I）受损。"
+   ],
+   [
+    "该用时能用吗",
+    "选课截止前系统宕机，你无法调取成绩。数据可能仍然正确，但可用性（A）受损。"
+   ]
+  ],
+  "trap": "复制不等于删除。只说“有人复制文件”，不能推断原件已损坏或打不开。",
+  "test": "老师把成绩发错了班级，但原件没变，系统正常。能确定哪一项受损？",
+  "answer": "保密性。收件人没有查看权限；题中没有证据说明内容被改或访问受阻。",
+  "strip": [
+   [
+    "谁能看",
+    "保密性 C"
+   ],
+   [
+    "有没有被改",
+    "完整性 I"
+   ],
+   [
+    "能不能用",
+    "可用性 A"
+   ]
+  ]
+ },
+ {
+  "q": "先修哪一个问题，怎么说明理由？",
+  "core": "风险看两件事：出事有多频繁，每次损失有多大。预算有限时，还要比较整改的实际收益。",
+  "scene": "备份服务每年要花 600 元，值不值？",
+  "steps": [
+   [
+    "估原损失",
+    "一次丢失资料平均损失 5,000 元，大约五年一次。平均每年损失（ALE）为 5,000 × 0.2 = 1,000 元。"
+   ],
+   [
+    "估剩余损失",
+    "备份不一定减少事故次数，但能把每次损失降到 1,000 元。年均损失变成 1,000 × 0.2 = 200 元。"
+   ],
+   [
+    "扣掉成本",
+    "一年预计少损失 800 元，减去 600 元服务费，净收益为 200 元。还应做恢复演练，确认备份可用。"
+   ]
+  ],
+  "trap": "年均损失是长期平均，不代表每年必定发生一次事故。涉及人身安全或强制要求时，不能只按金额排序。",
+  "test": "如果每年服务费变成 900 元，只算这笔账还划算吗？",
+  "answer": "不划算。每年预计节省 800 元，净收益变为 −100 元。",
+  "strip": [
+   [
+    "原年均损失",
+    "1,000 元"
+   ],
+   [
+    "整改后年均损失",
+    "200 元"
+   ],
+   [
+    "扣费后净收益",
+    "200 元"
+   ]
+  ]
+ },
+ {
+  "q": "替换和换位，到底换了什么？",
+  "core": "替换改字母，换位改顺序。先看每一步动了什么，再决定怎样还原。",
+  "scene": "让同一个单词 CAT 走两条路",
+  "steps": [
+   [
+    "替换：改字母",
+    "凯撒密码把每个字母沿字母表往后移 3 格。C 变 F，A 变 D，T 变 W，所以 CAT 变 FDW。解密就往回移 3 格。"
+   ],
+   [
+    "换位：改顺序",
+    "按第 3、1、2 个位置读取，CAT 变 TCA。收到 TCA 后，把 T 放回第 3 位、C 放回第 1 位、A 放回第 2 位，就得到 CAT。"
+   ],
+   [
+    "认出同一类方法",
+    "Playfair 每次替换一对字母；维吉尼亚让不同位置用不同位移。栅栏和列换位只规定从哪些位置读字符。"
+   ]
+  ],
+  "trap": "列换位如果补了 X，核对字母数量时要和补齐后的原文比较。只看结果的字母种类，不能断定用了哪种方法。",
+  "test": "把 BOOK 按位置 2、4、1、3 读出，结果是什么？",
+  "answer": "OKBO。两个 O 都保留，只是位置改变，属于换位。",
+  "strip": [
+   [
+    "原文",
+    "CAT"
+   ],
+   [
+    "替换：每位移 3 格",
+    "FDW"
+   ],
+   [
+    "换位：取 3、1、2",
+    "TCA"
+   ]
+  ]
+ },
+ {
+  "q": "Feistel 为什么能一步步倒回去？",
+  "core": "每轮都把旧右半原样留在新左边。有了它，就能重算轮函数的结果，撤销异或。",
+  "scene": "把四位输入 10｜01 拆成两半",
+  "steps": [
+   [
+    "先看异或 ⊕",
+    "同一位上两个数相同写 0，不同写 1。用 11 异或一次会翻转两位，再用 11 异或一次就恢复了。"
+   ],
+   [
+    "向前算一轮",
+    "旧左为 10，旧右为 01。假设轮函数用 01 和本轮密钥算出 11。新左抄旧右 01，新右算 10 ⊕ 11 = 01，结果为 01｜01。"
+   ],
+   [
+    "反过来核对",
+    "从新左 01 直接读回旧右。用同一把轮密钥重新算出 11，再把新右 01 ⊕ 11 还原为 10。拼回原来的 10｜01。"
+   ]
+  ],
+  "trap": "要重算的是轮函数的输出，不需要把轮函数倒过来算。DES 把这类结构连续用了 16 轮。",
+  "test": "若末态为 01｜10，且重算的轮函数输出仍为 11，上一轮是什么？",
+  "answer": "旧右是 01；旧左是 10 ⊕ 11 = 01，所以是 01｜01。",
+  "strip": [
+   [
+    "原状态",
+    "10 / 01"
+   ],
+   [
+    "向前一轮",
+    "01 / 01"
+   ],
+   [
+    "撤销一轮",
+    "10 / 01"
+   ]
+  ]
+ },
+ {
+  "q": "AES 一轮里，哪一步在做什么？",
+  "core": "普通轮的顺序是：换值 → 移行 → 混列 → 加轮密钥。",
+  "scene": "把 16 个字节按列填进 4 × 4 的表",
+  "steps": [
+   [
+    "先改值，再挪位置",
+    "字节替换（SubBytes）像查字典，十六进制 53 查表变成 ED。行移位（ShiftRows）只挪位置，例如第 2 行循环左移一格，ED 本身没有变。"
+   ],
+   [
+    "让同列互相影响",
+    "列混合（MixColumns）用同一列的四个字节算出四个新值。上一轮分散到各列的信息，可以在这里和新的邻居一起参与计算。"
+   ],
+   [
+    "最后加入轮密钥",
+    "加轮密钥（AddRoundKey）逐格做异或。假设某格是十六进制 5F，则 5F ⊕ D6 = 89。到这里才完成一轮普通轮。"
+   ]
+  ],
+  "trap": "雪崩效应指输入只变一位，输出通常有许多位变化，并非每次都恰好改变一半。",
+  "test": "AES-128 共 10 轮，一共加几次轮密钥？混几次列？",
+  "answer": "加 11 次：普通轮开始前先加 1 次，加上 10 轮各 1 次。混列 9 次，因为最后一轮省略它。",
+  "strip": [
+   [
+    "起手",
+    "加轮密钥"
+   ],
+   [
+    "普通轮",
+    "换值、移行、混列、加钥"
+   ],
+   [
+    "末轮",
+    "省去混列"
+   ]
+  ]
+ },
+ {
+  "q": "已经有 AES，为什么还要选工作模式？",
+  "core": "AES 一次只处理 16 字节。工作模式规定怎样处理整份文件，以及接收方能否验证内容。",
+  "scene": "发送病历：两段相同，还要检查有没有被改",
+  "steps": [
+   [
+    "先想重复块",
+    "ECB 把每块分别交给同一把钥匙处理。两块输入一样，输出也一样。CBC 先把本块和上一块密文异或再加密，第一块则用初始向量 IV。"
+   ],
+   [
+    "再想并行处理",
+    "CTR 先加密各块不同的计数器，得到一段段掩码，再与正文异或。第 8 块不必等第 7 块算完。接收方生成同一段掩码，再异或一次就还原。"
+   ],
+   [
+    "最后想验证",
+    "GCM 在计数器加密之外产生认证标签。病历正文要保密，编号要可读但不能乱改，就把编号作为附加认证数据。标签验证失败，不能使用正文。"
+   ]
+  ],
+  "trap": "IV 和 nonce 不必像密钥一样保密。CBC 需要新鲜、不可预测的 IV；同一密钥下，GCM 的 nonce 不能重复。",
+  "test": "编号是可见的，为什么改了编号也会验证失败？",
+  "answer": "编号作为附加认证数据参与了标签计算。它没被加密，但受认证保护。",
+  "strip": [
+   [
+    "ECB",
+    "各块独立"
+   ],
+   [
+    "CBC",
+    "先接上前一块密文"
+   ],
+   [
+    "CTR",
+    "先加密计数器"
+   ]
+  ]
+ },
+ {
+  "q": "一串数字的周期从哪里开始数？",
+  "core": "找到同一个完整状态再次出现的位置。两个下标相减才是周期，不是数纸上写了几个数。",
+  "scene": "用一只只有 4 格的钟",
+  "steps": [
+   [
+    "读懂取余",
+    "mod 4 就是每走满 4 格回到起点。比如 7 = 1 × 4 + 3，所以 7 mod 4 = 3。"
+   ],
+   [
+    "按规则生成",
+    "设下一项为 (当前值 + 3) mod 4，从 0 出发。依次得到 0 → 3 → 2 → 1 → 0。每次都拿刚算出的数继续。"
+   ],
+   [
+    "标上下标",
+    "起点 0 在第 0 位，下一次 0 在第 4 位。相同状态按相同规则会走同一条路，所以周期是 4 − 0 = 4。"
+   ]
+  ],
+  "trap": "有的序列先经过一段不重复的状态，再进入循环。周期长也不等于适合生成真实密钥。",
+  "test": "完整状态依次是 7、4、2、3、2、3……周期是多少？",
+  "answer": "2 在下标 2 和 4 出现，周期是 4 − 2 = 2。开头的 7、4 不算进循环。",
+  "strip": [
+   [
+    "起点",
+    "下标 0：值为 0"
+   ],
+   [
+    "首次回到起点",
+    "下标 4：值为 0"
+   ],
+   [
+    "周期",
+    "4 − 0 = 4"
+   ]
+  ]
+ },
+ {
+  "q": "加密、签名、协商，分别该用谁的钥匙？",
+  "core": "先把需求说成一句话：只让谁看、证明谁发、还是两边约定同一把钥匙？",
+  "scene": "小林给小周发送一份大文件",
+  "steps": [
+   [
+    "只让小周读",
+    "小林用临时数据密钥加密文件，再用经过验证的小周公钥保护这把短密钥。小周用自己的私钥取回它。例如 RSA-OAEP 可用于保护短密钥。"
+   ],
+   [
+    "证明是小林发的",
+    "小林用自己的私钥签名。小周拿小林可信的验签公钥核对签名。验证的是署名与内容，不能靠签名把文件藏起来。"
+   ],
+   [
+    "双方在线协商",
+    "也可以用经过认证的 DH 或 ECDH。双方各自保留秘密，交换公开值，分别算出相同的共享量，再从中派生会话密钥。"
+   ]
+  ],
+  "trap": "协商得到共同秘密，不等于已经确认对方是谁。协议还要把协商过程与身份绑定。",
+  "test": "一份校方通知允许所有人阅读，只想让读者确认真伪，需要加密吗？",
+  "answer": "只为这个目标不必加密。校方签名，读者使用可信的校方公钥验签即可。",
+  "strip": [
+   [
+    "让小周看",
+    "用小周的公钥加密"
+   ],
+   [
+    "证明小林发出",
+    "用小林的私钥签名"
+   ],
+   [
+    "共同建立密钥",
+    "经认证的协商"
+   ]
+  ]
+ },
+ {
+  "q": "验签通过，为什么还要看证书？",
+  "core": "验签说明签名和这份内容、这把公钥相符。证书用来确认这把公钥属于谁。",
+  "scene": "核对一份带校方签名的通知",
+  "steps": [
+   [
+    "先认身份",
+    "先确认期望的签名者是谁，再检查证书写的是不是这个身份，是否在有效期内、用途是否合适。"
+   ],
+   [
+    "再找信任来源",
+    "证书也有签名。沿着签发关系逐级验证，直到本机信任的根，还要按要求检查证书状态。"
+   ],
+   [
+    "最后核对文件",
+    "用确认过的公钥验证通知及其签名。哪怕只改一个日期，原签名也不能再证明修改后的内容。"
+   ]
+  ],
+  "trap": "文件摘要像内容指纹。只有一份来历不明的摘要，不能证明文件是谁发布的。",
+  "test": "网站证书链有效，但证书上的域名和你访问的不符，能直接信任吗？",
+  "answer": "不能。证书链验证和目标名称匹配是两项不同的检查。",
+  "strip": [
+   [
+    "身份",
+    "签名者是谁？"
+   ],
+   [
+    "证书",
+    "公钥归谁？"
+   ],
+   [
+    "验签",
+    "内容与签名相符吗？"
+   ]
+  ]
+ },
+ {
+  "q": "连上校园网，为什么浏览器还要用 HTTPS？",
+  "core": "校园网认证决定设备能不能接入网络。HTTPS 保护的是浏览器与目标网站之间的通信。",
+  "scene": "从打开 Wi-Fi 到查看成绩",
+  "steps": [
+   [
+    "先认清三个角色",
+    "电脑是申请接入的人，接入点像门卫，认证服务器负责核验身份。画 802.1X 图时，先把三者从左到右排好。"
+   ],
+   [
+    "再画接入过程",
+    "电脑和认证服务器通过接入点交换认证消息。EAP 是承载不同认证方法的框架。核验通过后，接入点按策略允许正常通信。"
+   ],
+   [
+    "然后访问网站",
+    "浏览器还要用 TLS 核验网站身份、建立会话密钥。成绩查询的请求和响应才在这条受保护的连接中传输。"
+   ]
+  ],
+  "trap": "能进入校园不代表每一个窗口都是真的。网络准入不能代替网站身份验证。",
+  "test": "能正常访问互联网，但教务网站提示证书名称不匹配。优先检查哪一层？",
+  "answer": "先检查访问的域名和网站证书。这个提示指向网站身份核验，不是校园网账号认证。",
+  "strip": [
+   [
+    "设备",
+    "发起接入"
+   ],
+   [
+    "接入点",
+    "转发、控制放行"
+   ],
+   [
+    "认证服务器",
+    "核验身份"
+   ]
+  ]
+ },
+ {
+  "q": "网络出现异常，先看什么？",
+  "core": "先描述现象和影响，再选择能发现、阻止或恢复的措施。每项措施都要能说明它解决了哪一步。",
+  "scene": "宿舍里一台电脑突然持续向外传数据",
+  "steps": [
+   [
+    "确认范围",
+    "查这台设备、出现时间和流量去向，对照正常备份任务。流量上升是线索，还不足以断定发生了资料泄露。"
+   ],
+   [
+    "控制影响",
+    "若确认异常仍在持续，按处置流程隔离受影响设备，保存相关日志和时间记录，避免问题继续扩大。"
+   ],
+   [
+    "验证恢复",
+    "按确认的原因修复，必要时从可信备份恢复。重新接入后检查业务是否正常、异常流量是否再次出现。"
+   ]
+  ],
+  "trap": "报警、拦截、恢复是三种不同结果。看见告警，不代表异常通信已经停止。",
+  "test": "日志显示“检测到异常”，能否直接写“已成功阻止”？",
+  "answer": "不能。还需要拦截记录或其他证据证明通信确实被阻止。",
+  "strip": [
+   [
+    "发现",
+    "看日志与范围"
+   ],
+   [
+    "处置",
+    "隔离并保留证据"
+   ],
+   [
+    "恢复",
+    "检查业务和流量"
+   ]
+  ]
+ },
+ {
+  "q": "多个人各存一份账，怎样知道该认哪一份？",
+  "core": "多份副本解决保存问题；共同的验证和共识规则解决哪些记录生效、按什么顺序生效的问题。",
+  "scene": "三个社团共同管理活动经费",
+  "steps": [
+   [
+    "谁能提交",
+    "社团成员可以发起报销。系统先核对申请人的权限和单据，不能因为有人提交就直接扣款。"
+   ],
+   [
+    "谁能确认",
+    "管理员按约定规则确认记录顺序。能看账、能提交、能参与确认，是三种不同权限。"
+   ],
+   [
+    "怎样串起历史",
+    "区块链把一批记录放进一个区块，新区块引用前一区块的摘要。早先内容变化后，原来的引用就对不上了。"
+   ]
+  ],
+  "trap": "分布式账本是大类，区块链是其中一种组织方式。账本公开可读，也不代表人人都能参与确认。",
+  "test": "任何人都可以查账，但只有三家指定机构能确认新区块。这两个条件矛盾吗？",
+  "answer": "不矛盾。前者讲读取权限，后者讲验证者准入。",
+  "strip": [
+   [
+    "提交权",
+    "谁能写申请？"
+   ],
+   [
+    "确认权",
+    "谁能决定生效？"
+   ],
+   [
+    "读取权",
+    "谁能看账本？"
+   ]
+  ]
+ },
+ {
+  "q": "一笔交易怎样被归进一个区块？",
+  "core": "先验证交易，再把多笔交易逐层汇总。Merkle 根概括本块的交易，前块摘要负责连接历史。",
+  "scene": "把 A、B、C、D 四张收据装订成册",
+  "steps": [
+   [
+    "先给每张收据做摘要",
+    "用 H 表示摘要计算。四张收据分别得到 hA、hB、hC、hD。它们是这棵树最下面一层的叶子。"
+   ],
+   [
+    "相邻两张合并",
+    "把 hA 与 hB 按顺序拼接后再算摘要，得到 hAB。另一边同样得到 hCD。这里的拼接不是数字相加。"
+   ],
+   [
+    "最后汇成一个根",
+    "把 hAB 与 hCD 拼接后再算摘要，得到根。验证一张收据时，可用沿途的相邻摘要逐层算到已知的根。"
+   ]
+  ],
+  "trap": "根与某组内容相符，不等于每笔业务都合法。余额、签名和权限仍然要按规则检查。",
+  "test": "想看这个区块接在哪个区块之后，应该看 Merkle 根吗？",
+  "answer": "不是。看前一区块的摘要引用。Merkle 根主要概括当前区块里的交易。",
+  "strip": [
+   [
+    "四份收据",
+    "A、B、C、D"
+   ],
+   [
+    "两组摘要",
+    "hAB、hCD"
+   ],
+   [
+    "一个根",
+    "H(hAB ‖ hCD)"
+   ]
+  ]
+ },
+ {
+  "q": "算力占 20%，是不是每五次必胜一次？",
+  "core": "份额是单次机会的大小。期望次数是大量重复时的平均，不是固定排班。",
+  "scene": "十轮出块，怎样读懂题目里的比例？",
+  "steps": [
+   [
+    "先统一单位",
+    "假设某参与者算力为 20，其他人合计 80。全网总量是 100，自己的份额是 20 ÷ 100 = 20%。"
+   ],
+   [
+    "再算期望",
+    "在份额稳定、机会按算力分配的简化工作量证明模型中，10 轮的期望次数是 10 × 0.2 = 2。"
+   ],
+   [
+    "换模型再读题",
+    "权益证明（PoS）关注符合规则的质押权益，而不是机器算力。只有题目明确按权益比例抽取时，才直接用权益占比。"
+   ]
+  ],
+  "trap": "分母要把自己也算进去。实际某十轮可能一次都没有，也可能超过两次。",
+  "test": "自己有 30 单位算力，其他人共有 120。按上述模型，参与 50 轮期望几次？",
+  "answer": "份额是 30 ÷ (30 + 120) = 0.2，期望为 50 × 0.2 = 10 次。",
+  "strip": [
+   [
+    "算力份额",
+    "20 ÷ 100"
+   ],
+   [
+    "单轮机会",
+    "20%"
+   ],
+   [
+    "十轮期望",
+    "10 × 0.2 = 2"
+   ]
+  ]
+ },
+ {
+  "q": "区块装得更多，交易一定确认得更快吗？",
+  "core": "吞吐量问每秒能处理多少笔，延迟问一笔要等多久。两个问题需要不同的数据。",
+  "scene": "一辆定时发车的公交车",
+  "steps": [
+   [
+    "先算每车能坐多少人",
+    "假设每块可用于交易的空间为 1,000,000 字节，每笔固定 500 字节。忽略其他开销，最多装 2,000 笔。"
+   ],
+   [
+    "再除以发车间隔",
+    "平均每 10 秒出一块，满载吞吐量约为 2,000 ÷ 10 = 200 笔每秒，简称 TPS。"
+   ],
+   [
+    "最后看乘客等多久",
+    "若每块容量翻倍、出块间隔不变，满载 TPS 翻倍。但刚好错过一个块的人，仍然要等下一个块，还可能要等后续确认。"
+   ]
+  ],
+  "trap": "不要把字节数直接除以秒当成 TPS。若题目给的是总容量，还要按条件扣除区块头等开销。",
+  "test": "每块 1,200 笔，平均 6 秒一块。单笔确认时间就是 1/200 秒吗？",
+  "answer": "不是。200 是平均每秒处理的笔数，不能据此直接推出单笔确认时间。",
+  "strip": [
+   [
+    "可用容量 ÷ 每笔大小",
+    "2,000 笔/块"
+   ],
+   [
+    "出块间隔",
+    "10 秒/块"
+   ],
+   [
+    "平均满载吞吐量",
+    "200 笔/秒"
+   ]
+  ]
+ },
+ {
+  "q": "Paxos 换了提议者，为什么不用从头决定？",
+  "core": "新提议者先询问多数派以前接受过什么，再按规则提出值。这样换人也能延续先前已经做出的决定。",
+  "scene": "三位接受者 A、B、C，共同选一个日期",
+  "steps": [
+   [
+    "先看历史",
+    "假设 A 和 B 都接受了编号 4 的“周五”。三人中已有两人接受同一提案，这个值已经被选定，即使 C 尚不知道。"
+   ],
+   [
+    "第一阶段：先问",
+    "新提议者发出编号 7 的准备请求。B、C 作出承诺，说明不再接受更低编号的提案。B 报告此前接受过 4 号“周五”，C 没有记录。"
+   ],
+   [
+    "第二阶段：再提",
+    "新提议者采用回复中已接受编号最高的值，因此提出 7 号“周五”。它不能仅凭自己偏好改成“周六”。"
+   ]
+  ],
+  "trap": "准备阶段的承诺不等于接受一个值。Raft 则通过选出领导者、复制日志来组织一连串决定。",
+  "test": "为什么只问 B 和 C，也有机会知道 A 和 B 的旧决定？",
+  "answer": "任意两个三人中的多数集合都有交集。这里 B 同时属于新旧两组，能带回已接受的记录。",
+  "strip": [
+   [
+    "旧多数",
+    "A、B"
+   ],
+   [
+    "新多数",
+    "B、C"
+   ],
+   [
+    "交集",
+    "B"
+   ]
+  ]
+ },
+ {
+  "q": "PBFT 里的 3f + 1 和 2f + 1 在数什么？",
+  "core": "在经典的最小配置中，前者是系统总人数，后者是形成法定集合要凑齐的人数。f 是允许出错的上限。",
+  "scene": "四个副本，最多一个可能乱说",
+  "steps": [
+   [
+    "先算总数",
+    "取 f = 1，最少需要 3 × 1 + 1 = 4 个副本。即使一个副本不回应，仍有三个可以参与。"
+   ],
+   [
+    "再看交集",
+    "从四人中各选三人，例如 ABC 和 BCD。两组至少重叠 3 + 3 − 4 = 2 人，这里是 B 和 C。"
+   ],
+   [
+    "解释交集的作用",
+    "最多只有一人可能作恶，所以两人中至少有一人诚实。配合同一阶段、同一轮次的投票规则，诚实副本不会为互相冲突的值同时背书。"
+   ]
+  ],
+  "trap": "不同阶段的消息计数和客户端等待的回复数可能不同。先看题目到底在数副本、提交消息还是客户端回复。",
+  "test": "在最小配置中要容忍 2 个拜占庭故障，系统和法定集合各有多少人？",
+  "answer": "系统有 3 × 2 + 1 = 7 人，法定集合有 2 × 2 + 1 = 5 人。两组五人至少重叠三人。",
+  "strip": [
+   [
+    "允许故障数 f",
+    "1 个"
+   ],
+   [
+    "副本数 3f + 1",
+    "4 个"
+   ],
+   [
+    "法定集合 2f + 1",
+    "3 个"
+   ]
+  ]
+ },
+ {
+  "q": "频谱已经借出，主用户回来怎么办？",
+  "core": "借用者只有在满足保护条件时才能使用频段。现场保护要及时执行，账本负责记录和核对。",
+  "scene": "把空闲频段想成一间可临时借用的教室",
+  "steps": [
+   [
+    "谁有优先权",
+    "主用户有优先使用权。次用户申请时，要说明频段、地点、时间和功率限制。不能因为刚才空闲就一直占用。"
+   ],
+   [
+    "现场如何响应",
+    "按规则持续检测。如果主用户回归或保护条件不再满足，设备按要求及时停发或切换，不能等待账本确认。"
+   ],
+   [
+    "事后怎样核对",
+    "记录授权范围、时间和退出事件，供多方审计。账本可保存记录，但不能代替传感器判断真实无线环境。"
+   ]
+  ],
+  "trap": "授权记录只能说明系统收到和确认了什么。若传感器报错，记录本身不会自动纠正测量。",
+  "test": "网络暂时断开，设备却检测到主用户回归，先补账还是先保护主用户？",
+  "answer": "先按现场保护规则停发或切换，保存本地记录，连接恢复后再补交事件。",
+  "strip": [
+   [
+    "借用前",
+    "确认授权范围"
+   ],
+   [
+    "使用时",
+    "持续检测"
+   ],
+   [
+    "主用户回归",
+    "及时停发或切换"
+   ]
+  ]
+ }
+],shortKeys=[
+ [
+  "凯撒与单表替换",
+  "一张对照表",
+  "加密从上往下查，解密从下往上找。凯撒只是把整张表平移几格。"
+ ],
+ [
+  "Playfair 双字母替换",
+  "一次看两个字母",
+  "同行向右，同列向下，矩形换列。还原时方向反过来，矩形规则不变。"
+ ],
+ [
+  "维吉尼亚 Vigenère",
+  "每一位有自己的位移",
+  "先把关键词写在明文正下方。对齐后，一列一列相加；还原就相减。"
+ ],
+ [
+  "栅栏和列换位",
+  "先写，再换顺序读",
+  "解密先画出和原来一样大的空表，按当时读出的顺序填回去。"
+ ],
+ [
+  "Vernam 与一次一密",
+  "把密钥看成一排开关",
+  "遇到 0 不动，遇到 1 翻转。要称为一次一密，密钥还必须等长、独立、均匀随机、保密且只用一次。"
+ ],
+ [
+  "分组密码",
+  "整块查表",
+  "把一串固定长度的数字当成一个整体。每个输入要有自己唯一的输出，才能沿表找回来。"
+ ],
+ [
+  "Feistel 两轮推演",
+  "留一半，算一半",
+  "先用没变的那半重算轮函数，再用异或把另一半还原。"
+ ],
+ [
+  "DES 与 3DES",
+  "沿一条支路走",
+  "先看右边怎样从 32 位变成 48 位，再回到 32 位。最后才轮到它与左边合并。"
+ ],
+ [
+  "AES 状态表",
+  "先摆好 16 个字节",
+  "按列填表。AES-128、192、256 说的是密钥位数，桌面始终只有 16 格。"
+ ],
+ [
+  "字节替换与行移位",
+  "查表改值，移行换位",
+  "只盯一个格子容易混淆。跟着里面的字节走，看它先变成什么，又去了哪里。"
+ ],
+ [
+  "MixColumns 列混合",
+  "先算左上角",
+  "对第一列的四个数分别做规定的乘法，再把四个结果异或。其余位置换一行系数继续算。"
+ ],
+ [
+  "轮密钥与解密",
+  "最后做的最先撤销",
+  "每轮密钥都来自同一把主密钥。画出加密步骤，倒着读，并把每一步换成逆操作。"
+ ],
+ [
+  "ECB 与 CBC",
+  "上一块会影响下一块吗？",
+  "ECB 各算各的；CBC 把上一块密文带入下一块。第一块没有上一块，改用初始向量。"
+ ],
+ [
+  "CTR 计数器模式",
+  "先生成掩码",
+  "两端拿同一把密钥和同一组编号做出相同掩码，正文与掩码异或两次就还原。"
+ ],
+ [
+  "GCM 认证加密",
+  "保密和验真分两条线",
+  "正文要加密，也要认证；公开报头可以只认证。收到后先确认标签有效，再使用正文。"
+ ],
+ [
+  "种子、密钥、IV 和 nonce",
+  "先问能否公开",
+  "密钥必须保密。IV 和 nonce 可以公开，具体要求取决于工作模式。"
+ ],
+ [
+  "随机数与周期",
+  "先画出循环",
+  "如果前面走了一段才进入循环，数圈长时要把前面那段排除。"
+ ],
+ [
+  "RSA 公钥加密",
+  "两把配套的钥匙",
+  "发送方用接收者公钥，接收者用自己的私钥。先分清角色，再算余数。"
+ ],
+ [
+  "DH 与 ECDH",
+  "两人共同算出秘密",
+  "双方各保留一份私有值，只交换公开值。最后计算结果相同，并没有直接发送那份秘密。"
+ ],
+ [
+  "混合加密",
+  "文件和钥匙分开处理",
+  "大文件交给对称加密。短密钥可以另行保护，也可以由双方通过协商得到。"
+ ]
+];
+const shortKey=x=>shortKeys[x.id-100];
+function simpleLesson(i){
+ const d=quickData[i-1];
+ return `<section class="simp"><h2>${d.q}</h2><p class="take">${d.core.replace(/换值 → 移行 → 混列 → 加轮密钥/,"<span style='display:inline-block;max-width:100%'>换值 → 移行 → 混列 → 加轮密钥</span>")}</p>
+ <h3>${d.scene}</h3><ol>${d.steps.map(([a,b])=>`<li><b>${a}</b><p>${b}</p></li>`).join('')}</ol><dl class="quickStrip">${d.strip.map(([a,b])=>`<div><dt>${a}</dt><dd>${b}</dd></div>`).join('')}</dl>
+ <p class="pit"><b>别混淆</b>${d.trap}</p>
+ <section class="tryOne"><small>合上笔记，试一题</small><p>${d.test}</p><details><summary>看答案与理由</summary><p>${d.answer}</p></details></section>
+ ${i>=3&&i<=8?`<h3>选一个原理，跟着算</h3><div class="miniLinks">${cipherNotes.filter(x=>x.l===i).map(x=>`<a href="#lesson/${i}/${x.id}">${shortKey(x)[0]} <span>→</span></a>`).join('')}</div>`:''}
+ <div class="linksBrief"><a href="#lesson/${i}/full">读完整讲义 →</a><a href="#lesson/${i}/test">做本讲练习 →</a></div></section>`
+}
+function lessonBar(i,mode){
+ return `<div class="lessonBar">${[['','简明版'],['full','完整讲义'],['test','随堂练习']].map(([key,name])=>`<a href="#lesson/${i}${key?'/'+key:''}" ${key===mode?'aria-current="page"':''}>${name}</a>`).join('')}</div>`
+}
+const briefDownload=`<div class="briefDL"><a href="信息安全_一讲一页.pdf" target="_blank" rel="noopener">一讲一页 · PDF ↗</a><a href="信息安全_一讲一页.md" download>Markdown ↓</a></div>`;
+function lesson(i,tab){const mode=tab==="test"?"test":tab?"full":"";let l=L[i-1]; db.last=i;save();let related=Q.filter(q=>q.l==i),task=toolFor[i];
+return `<div class="layout read"><article class="panel"><a class="back" href="#home">← 学习路线　/　${stages[phase(i)]}</a>${head(n2(i)+"　·　"+l.en,l.t,mode==="full"?l.intro:"")}${lessonBar(i,mode)}${mode===""?simpleLesson(i):mode==="full"?`${i<=2?deepMenu(i):""}${cipherGuide(i)}${i>=3&&i<=8?"<h3>本讲速记与复习</h3>":""}${blocks(l.b)}${X[i]?'<details class="extra"><summary>讲义加练　·　'+X[i].t+'</summary>'+blocks(X[i].b)+'</details>':''}
  ${i<=2?deepBody(i):""}<details class="gloss"><summary>术语没看懂？展开查阅</summary>${gloss(i)}</details><div class="refs">${citations(l)}</div>${task?`<a class="btn" href="#lab/${task}">换一组数字练习　→</a>`:''}
- <h3>合上讲义，试着答</h3><a class="tag" href="#practice/l${i}">本讲记忆小测 · 3 道新题 →</a>${T.filter(t=>t.l==i).map(t=>test(t)).join('')}
+`:`${task?`<a class="btn" href="#lab/${task}">计算练习 →</a>`:""}<h3>合上讲义，试着答</h3><a class="tag" href="#practice/l${i}">本讲记忆小测 · 3 道新题 →</a>${T.filter(t=>t.l==i).map(t=>test(t)).join('')}`}
  <div class="spread"><button class="btn" data-done="${i}">${db.done.includes(i)?'✓ 已学完 · 撤销':'标记为已学完'}</button><a href="${i<18?'#lesson/'+(i+1):'#quiz'}">${i<18?'下一讲':'综合自测'} →</a></div></article>
- <aside><div class="panel"><h3>讲次导航</h3><div class="jump">${L.map(z=>`<a title="${z.t}" href="#lesson/${z.id}" class="${i==z.id?'active':db.done.includes(z.id)?'checked':''}">${n2(z.id)}</a>`).join('')}</div></div>
+ <aside><div class="panel asideNotes"><div class="briefDL"><a target="_blank" href="信息安全_一讲一页.pdf#page=${i+1}">本讲简明笔记 ↗</a><a href="信息安全_复习笔记.pdf#page=${i===1?3:i===2?7:i+14}" target="_blank">详版 PDF ↗</a></div></div><div class="panel"><h3>讲次导航</h3><div class="jump">${L.map(z=>`<a title="${z.t}" href="#lesson/${z.id}" class="${i==z.id?'active':db.done.includes(z.id)?'checked':''}">${n2(z.id)}</a>`).join('')}</div></div>
  <div class="panel"><h3>相关真题 · ${related.length}</h3>${related.map(short).join('')||'<p>三套卷没有单独设问。可用本讲自测检验理解。</p>'}</div></aside></div>`}
 function card(q,open=false){let dg=q.n=='2c'&&q.y==2023?'eap':q.t.includes('画')&&q.l==16?'pax':q.n.startsWith('4c')&&q.m==5?'cr':'';
 return `<section class="panel question"><div class="spread"><small>${q.y}　/　Q${q.n}　 ·　${q.m} 分</small><button data-book="${q.id}">${db.saved.includes(q.id)?'★ 已收藏':'☆ 收藏'}</button></div><h3>${q.t}</h3>
@@ -801,13 +1604,13 @@ function recalc(){
 function refs(){
  return head('LIBRARY　/　课程原件','资料库','17 份讲义共 731 页。S 为信息安全，B 为区块链；按本地文件名编号。所有页码指 PDF 顺序页，可能与页脚不同。')+
  `<details class="extra"><summary>三卷分值对照与常见英文题令</summary>${blocks(['%题目|2023 年|2024 年|2025 年','%Q1|CIA 15 · Playfair 10|医疗风险 20 · 列换位 5|六列风险表 20 · 逆换位 5','%Q2|替换 11 · 雪崩 4 · EAP 10|Feistel 7 · LCG 13 · 非奇异 5|Feistel 9 · 替换 8 · 公钥 8','%Q3|账本 9 · 共识 16|账本 9 · 共识 16|结构 14 · 共识 11','%Q4|Paxos 6 · 故障和链下 8 · CR 11|扩容和 Paxos 9 · PBFT 5 · CR 11|PBFT 5 · 扩容和 Paxos 9 · CR 11','State / List：准确列名。Explain：写机制与直接作用。Justify：给结论和题干证据。Analyse：说明条件、影响和代价。','Calculate：列式、代入、单位、反验。Draw：画角色、箭头、消息与终点。Design：说明参与者、规则、异常情形和评估方式。'])}</details>
- <div class="actions"><a class="btn" href="信息安全_复习笔记.pdf">打开 PDF 笔记 ↗</a><a href="信息安全_复习笔记.md" download>下载 Markdown 源稿 ↓</a></div>
+ <h3>简明笔记 · 一讲一页</h3>${briefDownload}<h3>详细笔记 · 含三年真题解析</h3><div class="briefDL"><a href="信息安全_复习笔记.pdf">完整讲义 · PDF ↗</a><a href="信息安全_复习笔记.md" download>Markdown ↓</a></div>
  <div class="panel sources">${Object.keys(S).map(k=>`<div>${pdf(k,1,k)} <span>${S[k][0]}</span><small>${S[k][1]} 页</small></div>`).join('')}</div><h3>材料说明</h3><p>试卷年份取自文件名。2024 文件封面日期未填，末尾未见独立公式页。2023 Q1(b) 两问仅提供概念复习。PoW、TPS 与 Paxos 表述差异见第 14–16 讲及对应真题。在线补充来源列在相关讲次末尾，主要内容无需联网。</p>`}
 function render(){
  let [page,a,g]=location.hash.slice(1).split('/');
  if(page=='lesson'&&!L[+a-1]||page=='q'&&!Q[+a]||page=='lab'&&a&&!Object.hasOwn(labs,a)||page=='exam'&&a&&!['2023','2024','2025','saved'].includes(a))page='home';
  let q=Q[+a];
- app.innerHTML=page=='practice'?practice(a):page=='lesson'?lesson(+a):page=='exam'?exam(a,g):page=='lab'?lab(a):page=='quiz'?quiz(a):page=='refs'?refs():page=='q'?`<div class="stack"><a href="#exam/${q.y}/${q.n[0]}">← ${q.y} 年 Q${q.n[0]}</a>${card(q,true)}<div class="spread">${q.id?`<a href="#q/${q.id-1}">← 上一题</a>`:'<span></span>'}${q.id+1<Q.length?`<a href="#q/${q.id+1}">下一题 →</a>`:''}</div></div>`:home();
+ app.innerHTML=page=='practice'?practice(a):page=='lesson'?lesson(+a,g):page=='exam'?exam(a,g):page=='lab'?lab(a):page=='quiz'?quiz(a):page=='refs'?refs():page=='q'?`<div class="stack"><a href="#exam/${q.y}/${q.n[0]}">← ${q.y} 年 Q${q.n[0]}</a>${card(q,true)}<div class="spread">${q.id?`<a href="#q/${q.id-1}">← 上一题</a>`:'<span></span>'}${q.id+1<Q.length?`<a href="#q/${q.id+1}">下一题 →</a>`:''}</div></div>`:home();
  if(page=='lab')recalc();if(page=='practice')tickMock();
  let nav=page=='lesson'?'home':page=='q'?'exam':page||'home';
  document.querySelectorAll('nav a').forEach(x=>x.classList.toggle('on',x.hash=='#'+nav));
@@ -824,8 +1627,8 @@ app.onclick=e=>{
 };
 app.oninput=e=>{if(e.target.closest('.fields'))recalc()};
 function search(){let w=$('#term').value.trim().toLowerCase(),has=s=>s.toLowerCase().includes(w);
- let hits=L.filter(l=>has([l.t,l.en,l.intro,...l.b,...(X[l.id]?.b||[])].join(' '))).map(l=>`<a class="short" href="#lesson/${l.id}">${n2(l.id)}　${l.t}<small>${l.en}</small></a>`);
- if(w)hits.push(...cipherNotes.filter(x=>has([x.t,...x.b,x.q,x.a].join(" "))).map(cipherLink));if(w)hits.push(...foundation.filter(x=>has(x.t+x.b.join(' '))).map(deepLink));if(w)hits.push(...Q.filter(q=>has(q.y+' Q'+q.n+' '+q.t+q.a)).map(short));$('#results').innerHTML=hits.join('')||'<p>没有匹配项，试试更短的关键词。</p>'}
+ let hits=L.filter(l=>has([l.t,l.en,l.intro,JSON.stringify(quickData[l.id-1]),...l.b,...(X[l.id]?.b||[])].join(' '))).map(l=>`<a class="short" href="#lesson/${l.id}${w&&!has(l.t+l.en+JSON.stringify(quickData[l.id-1]))?"/full":""}">${n2(l.id)}　${l.t}<small>${l.en}</small></a>`);
+ if(w)hits.push(...cipherNotes.filter(x=>has([x.t,...shortKey(x),...x.b,x.q,x.a].join(" "))).map(cipherLink));if(w)hits.push(...foundation.filter(x=>has(x.t+x.b.join(' '))).map(deepLink));if(w)hits.push(...Q.filter(q=>has(q.y+' Q'+q.n+' '+q.t+q.a)).map(short));$('#results').innerHTML=hits.join('')||'<p>没有匹配项，试试更短的关键词。</p>'}
 $('#term').oninput=search;$('#search').onclick=()=>{$('dialog').showModal();$('#term').value='';search();$('#term').focus()};
 $('#close').onclick=()=>$('dialog').close();$('#results').onclick=e=>{const a=e.target.closest('a');if(a){$('dialog').close();if(a.hash===location.hash&&a.hash.startsWith('#lesson/'))openDeep(a.hash.split('/')[2])}};
 document.onkeydown=e=>{if(e.key=='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();$('#search').click()}};
