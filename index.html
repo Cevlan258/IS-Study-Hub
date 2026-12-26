@@ -192,6 +192,42 @@ nav a{min-height:40px}
 .pfPath{font-size:14px}.pfMove{text-align:center}.pfMove p{text-align:left}
 }
 @media(max-width:480px){.pfRules br{display:block}.pfRules b{display:block}.pfCut{grid-template-columns:78px 44px 1fr}.pfCut>*{padding:6px 3px}.pfTape{gap:6px}.pfButtons button{flex:1 0 20%}.pfFinal{padding:12px}}
+.lessonBar{gap:clamp(10px,2vw,24px);justify-content:flex-start}
+.lessonBar a[aria-current]{font-weight:600}
+.coach{overflow-wrap:anywhere;line-height:1.8}
+.courseMeta,.paperLine,.guideLink{display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;font-size:15px}
+.courseMeta{color:var(--teal);margin:16px 0 8px}
+.courseMeta span{color:var(--mut)}
+.read .coach h2{font-size:clamp(21px,2.4vw,25px);margin:8px 0;line-height:1.5}
+.coach .readCue{color:#405e58;margin:0 0 20px}
+.casePrompt,.drillQuiz{padding:16px 20px;border-radius:10px;background:#edf4ef}
+.casePrompt b{color:var(--teal);font-size:15px}
+.read .casePrompt p,.read .coachSteps p{margin:4px 0}
+.coachSteps{margin:12px 0;border-top:1px solid var(--line)}
+.coachSteps details{border-bottom:1px solid var(--line)}
+.coachSteps summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:12px;padding:14px 0;font-weight:600}
+.coachSteps summary:after{content:"＋";color:var(--teal)}
+.coachSteps [open]>summary:after{content:"−"}
+.coachSteps summary span{background:#e6eee7;color:var(--teal);border-radius:50%;font:600 15px/28px "Segoe UI";text-align:center}
+.coachSteps [open] summary span{background:#15584f;color:white}
+.coachSteps details>div{padding:0 0 12px 40px}
+.coachSteps div>b{color:#116358}
+.caseTrap{font-size:16px}.caseTrap b{color:#86501b}
+.drillQuiz{background:#f6f6ef;margin:20px 0}
+.drillQuiz h4{margin:8px 0 12px}
+.drillQuiz button{display:flex;text-align:left;align-items:baseline;gap:12px;width:100%;padding:10px 12px;background:white;border:1px solid var(--line);margin:6px 0;font:inherit;font-size:16px;line-height:1.6;color:var(--ink);white-space:normal}
+.drillQuiz button span{color:var(--teal);font-weight:600}
+.drillQuiz button[aria-pressed=true]{border-color:#ac722a;background:#fff3e2}
+.drillQuiz button.right{background:#e5f3e8;border-color:#24685d}
+.drillQuiz [role=status]{font-size:16px;margin-bottom:0}.drillQuiz [role=status]:empty{display:none}
+.paperLine{justify-content:flex-start;flex-wrap:nowrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.paperLine>div{display:flex;gap:8px 16px;flex-wrap:wrap}
+.guideLink{align-items:center;background:#f1f5ef;padding:12px 16px;border-radius:8px;margin:16px 0 24px}
+.guideLink>span{flex:1 1 170px}
+.guideLink small{margin-bottom:4px}
+.guideLink:hover{background:#e3eee6}
+@media(max-width:560px){.lessonBar{display:grid;grid-template-columns:repeat(4,auto);justify-content:space-between;gap:4px}.lessonBar a{white-space:nowrap;font-size:clamp(12px,3.6vw,15px)}.casePrompt,.drillQuiz{padding:12px}.coachSteps details>div{padding-left:0}.coachSteps summary{gap:8px}.guideLink{padding:12px}}
+.sketch{border-left:3px solid #28796f;padding:8px 16px;background:#f1f6f2;margin:16px 0}.sketch summary{color:var(--teal);cursor:pointer;font-size:16px;font-weight:600}.sketch b{display:block;margin-top:10px}.read .sketch p{font-size:16px;margin:4px 0}
 </style></head>
 <body><header><div class="wrap bar"><a href="#home" class="brand"><svg viewBox="0 0 40 44" width="34" aria-hidden="true"><path fill="#12574e" d="M20 0 38 7V21Q36 35 20 43 4 35 2 21V7Z"/><path fill="none" stroke="#fff9e9" stroke-width="3" d="m10 15 10 5 10-5M10 22l10 5 10-5M20 20v12"/><path fill="#f6bd70" d="m20 7 6 3-6 3-6-3Z"/></svg>IS 研习室</a>
 <nav><a href="#home">学习路线</a><a href="#exam">历年真题</a><a href="#lab">计算练习</a><a href="#practice">模拟与小测</a><a href="#quiz">自测本</a><a href="#refs">资料库</a></nav>
@@ -228,7 +264,7 @@ function blocks(lines){
  if(c=='%'||c=='=')buf.push(v);else s+=c=='#'?`<h3>${v}</h3>`:c=='~'?'<div class=diagram>'+G[v]+'</div>':c=='!'?txt('<b>易错点　</b>'+v,'warn'):c=='>'?txt('<b>英文表达　</b>'+v,'eng'):txt(l)}
  flush();return s
 }
-const pdf=(k,p=1,lab='')=>`<a class="tag" href="${location.protocol==="file:"&&decodeURI(location.pathname).match(/\/index-(简明版|考点版)\.html$/)?"../":"./sources/"}${encodeURI(S[k][0])}#page=${p}" target="_blank" rel="noopener">${lab||k+' · p.'+p} ↗</a>`;
+const pdf=(k,p=1,lab='')=>`<a class="tag" href="${location.protocol==="file:"&&decodeURI(location.pathname).endsWith("/全课带练版/index.html")?"../../":location.protocol==="file:"&&decodeURI(location.pathname).match(/\/index-(简明版|考点版)\.html$/)?"../":"./sources/"}${encodeURI(S[k][0])}#page=${p}" target="_blank" rel="noopener">${lab||k+' · p.'+p} ↗</a>`;
 const citations=l=>l.refs.map(r=>{let [k,p]=r.split(':');return pdf(k,p.split('-')[0],k+' · p.'+p)}).join('')+(R[l.id]||[]).map(([name,url])=>`<a class="tag" href="${url}" target="_blank" rel="noopener">${name} ↗</a>`).join('');
 function item(l){let done=db.done.includes(l.id),cnt=Q.filter(q=>q.l==l.id).length;
 return `<a href="#lesson/${l.id}" data-lesson class="lesson"><span class="num ${done?'checked':''}">${done?'✓':n2(l.id)}</span><div><strong>${l.t}</strong><small>${l.en}</small></div><span class="badge">${cnt?cnt+' 小问':'讲义拓展'}</span><span class="arrow" aria-hidden="true">→</span></a>`}
@@ -424,7 +460,7 @@ function home(){
  <div class="panel focus deepHome"><small>安全基础　/　三年 Q1(a)</small><h3>从事件判断到风险排序</h3><a href="#lesson/1/4">2023　CIA 逐项判断 <span>15 分</span></a><a href="#lesson/2/9">2024　风险与整改 <span>20 分</span></a><a href="#lesson/2/11">2025　六列风险表 <span>20 分</span></a><a href="#lesson/2/16">闭卷练习 · 三道变式 <span>→</span></a></div><div class="panel focus"><small>EXAM MAP　/　三卷对照</small><h3>从 50 分看复习重点</h3><p>三套卷的 Q3、Q4 都各占 25 分。2025 新增六层结构、Merkle 树与算力集中判断。</p><a href="#exam/2025">2025 年卷 · 24 小问 <span>→</span></a><p>按题回到讲义：</p>
  <a href="#lesson/12">12　账本与权限 <span>→</span></a><a href="#lab/pow">14　PoW 数据辨错 <span>→</span></a><a href="#lesson/16">16　Paxos 时序图 <span>→</span></a><a href="#lesson/18">18　频谱共享设计 <span>→</span></a></div>
  <div class="panel plan"><h3>三轮复习法</h3><p><b>第一轮 · 先理解</b><br>学 01–02 和 12–18，闭卷说清 CIA 三问，再画 Paxos。</p><p><b>第二轮 · 动笔算</b><br>回到 03–11，做列换位、Feistel、LCG，手画 EAP。</p><p><b>第三轮 · 按卷练</b><br>先独立答英文原卷，再按概念、算术、漏条件归类错因。</p><a href="#quiz/wrong">复习待订正题 →</a></div>
- <div class="panel asideNotes">${briefDownload}</div><a class="panel link" href="信息安全_复习笔记.pdf"><b>三年版复习笔记</b><span>PDF ↗</span></a></aside></div>`}
+ <div class="panel asideNotes">${briefDownload}</div><a class="panel link" href="信息安全_复习笔记.pdf#page=58"><b>详版笔记 · 含 18 讲带练</b><span>PDF ↗</span></a></aside></div>`}
 function test(t,again=false){let pick=again?undefined:db.picks[t.id],done=pick!==undefined;
 return `<div class="test" id="t${t.id}"><small>自测 ${n2(t.id+1)}　·　<a href="#lesson/${t.l}">第 ${n2(t.l)} 讲</a></small><h4>${t.t}</h4>${t.opts.map((o,i)=>`<button class="opt ${done?(i==t.ans?'yes':i==pick?'no':''):''}" data-pick="${t.id},${i}" ${done?'disabled':''}>${'ABC'[i]}　${o} ${done&&i===pick?' · 你的选择':''}</button>`).join('')}
  ${done?`<p class="${pick===t.ans?'eng':'warn'}">${pick===t.ans?'答对了':'再想想，答案是 '+'ABC'[t.ans]}。${t.why}</p><button data-again="${t.id}">重新作答</button>`:''}</div>`}
@@ -1752,6 +1788,758 @@ const quickData=[
  ]
 ];
 const shortKey=x=>shortKeys[x.id-100];
+const drills=[
+ {
+  "id": 1,
+  "lead": "2023 Q1a(i) · 8 分",
+  "title": "判断题：写出“哪件事损害了什么”",
+  "verb": "Determine / Explain",
+  "tip": "先把三项写全，再逐项引用证据。",
+  "scene": "成绩表被发到错误的班级，老师发现后撤回。没有记录被改，原系统照常可用。撤回是否会改变判断？",
+  "steps": [
+   [
+    "圈出动词",
+    "错发 ≠ 修改 ≠ 中断",
+    "先写清谁有权读、改、使用成绩表。错误的收件人没有查看权限，因此信息已经越过授权范围。"
+   ],
+   [
+    "逐项判断",
+    "C 受损　I、A 未见受损证据",
+    "保密性看谁能看到；完整性看内容有无未授权改变；可用性看该用时能否用。撤回可以减少后续传播，却不能证明之前没人看过。"
+   ],
+   [
+    "换一个条件",
+    "若系统崩溃，只能确定 A",
+    "卷面出现两个事件时，画两行三列。系统停机说明服务不可用，不能仅据此推断信息也被泄露或改写。"
+   ]
+  ],
+  "trap": "只写“安全性降低”没有区分目标。写“无证据”与“绝不可能”含义不同。",
+  "question": "如果仅仅把 78 分误录成 87 分，最直接影响哪一项？",
+  "opts": [
+   "保密性",
+   "完整性",
+   "可用性"
+  ],
+  "ans": 1,
+  "why": "分数记录不准确；题目没有说明谁多看了记录，或谁无法使用系统。",
+  "focus": "0",
+  "frame": [
+   "按三格写",
+   "C：谁看到了？　I：哪项内容变了？　A：谁在何时无法使用？",
+   "每格后面写一个原题事实；没有依据就注明“题干未说明”。"
+  ]
+ },
+ {
+  "id": 2,
+  "lead": "2025 Q1a(iii) · 10 分",
+  "title": "表格题：把一句事故描述写成一行风险",
+  "verb": "Assess / Justify",
+  "tip": "把来源、威胁、资产分开，再说明分值的依据。",
+  "scene": "迁移时工作人员误删病历，相关操作很少发生，且备份可恢复。按未来一年同类事件复发的可能性评估。",
+  "steps": [
+   [
+    "填前三格",
+    "迁移人员 → 误删 → 病历数据",
+    "来源是人或系统，威胁是可能发生的事，资产是需要保护的对象。“没有培训”更像薄弱环节，不是被保护的资产。"
+   ],
+   [
+    "给出尺度",
+    "可能性 1 × 影响 2 = 2",
+    "示例把低、中、高写作 1、2、3。迁移少，故可能性低；可恢复但会耽误接诊，故影响中。先声明假设再评分。"
+   ],
+   [
+    "解释优先级",
+    "1–2 低，3–4 中，6 高，9 极高",
+    "这是示例四档，并非唯一划分。此行暂列低。安排迁移前备份和恢复演练，用恢复时间验证整改。若不能恢复，应重估影响。"
+   ]
+  ],
+  "trap": "2024 年要求说明整改；2025 年要填表、评分、解释优先级。只交一个乘积不够。",
+  "question": "如果取消备份，只提高影响到 3，按这套尺度落在哪档？",
+  "opts": [
+   "中",
+   "高",
+   "极高"
+  ],
+  "ans": 0,
+  "why": "1 × 3 = 3，对应中档。模型分值不是延误紧急处置的理由。",
+  "focus": "52",
+  "frame": [
+   "手画六列",
+   "来源｜威胁｜目标资产｜可能性｜影响｜优先级",
+   "如果题目要求 justify，把“因为……”写在对应行，不要只在表尾写一次。"
+  ]
+ },
+ {
+  "id": 3,
+  "lead": "2024 Q1b · 5 分",
+  "title": "操作题：先分清改字母还是改位置",
+  "verb": "Produce / Show working",
+  "tip": "写出填充约定和中间表，不能只交最后一串字母。",
+  "scene": "同一组字母会因方法不同而有不同处理。先用 MONARCHY 看 Playfair 分对，再按列标 3、1、2 把 CATDOG 排成表。",
+  "steps": [
+   [
+    "看分组",
+    "BALLOON → BA / LX / LO / ON",
+    "Playfair 一次替换一对。遇到 LL 只拿走第一个 L，配上 X；第二个 L 留到下一对。两个 O 分属不同组。完整方阵可在本讲演示中逐格查看。"
+   ],
+   [
+    "看列标",
+    "列标 3 1 2　第一行 CAT　第二行 DOG",
+    "列换位不替换字母。先按原顺序填行，标 1 的是物理第 2 列，读出 AO。标 2 的是物理第 3 列，得到 TG。"
+   ],
+   [
+    "按顺序拼接",
+    "AO / TG / CD → AOTGCD",
+    "最后才读最左列 CD。六个字母一个也没少。2024 年原卷同类题用七列，课件示例补 XYZ；题目没有指定时先写出自己的约定。"
+   ]
+  ],
+  "trap": "2023 年问 Playfair 还原，2024 年问列换位加密，2025 年又改变输入方向。这里的正向演示不当作原卷还原题答案。",
+  "question": "列标仍是 3、1、2，改填 ABC 和 DEF 两行。最先读出哪组？",
+  "opts": [
+   "AD",
+   "CF",
+   "BE"
+  ],
+  "ans": 2,
+  "why": "看标号 1，而不是物理位置 1。标号 1 下方依次是 B 和 E。",
+  "focus": "27",
+  "frame": [
+   "在纸上排两行",
+   "3　1　2　← 列标不是物理位置",
+   "C　A　T　／　D　O　G。用笔依次指第 2、3、1 列。"
+  ]
+ },
+ {
+  "id": 4,
+  "lead": "2025 Q2a · 9 分",
+  "title": "论述题：解释各部件做什么",
+  "verb": "Discuss / With an example",
+  "tip": "参数名后面补一句“它改变了什么”，再给一个具体结果。",
+  "scene": "给你四位输入 10｜01。假设本轮函数收到右半和子密钥后输出 11。为什么一轮之后两半都可能是 01？",
+  "steps": [
+   [
+    "沿线算",
+    "新左 = 旧右 = 01",
+    "右半复制一份作为新左，另一份送进轮函数。不要把左、右两部分同时送进去，也不要把轮函数输出直接当新右。"
+   ],
+   [
+    "完成一轮",
+    "新右 = 10 ⊕ 11 = 01",
+    "异或按位比较，相同写 0，不同写 1。两个半块恰好相同并不表示两组不同的完整输入产生了相同输出。"
+   ],
+   [
+    "把计算写成论述",
+    "轮数 → 传播；F → 混合；调度 → 各轮用钥",
+    "轮数让前一轮的变化继续传播；轮函数把右半与子密钥结合并引入非线性；密钥调度规定主密钥怎样生成各轮子密钥。三项分别解释。"
+   ]
+  ],
+  "trap": "看到替换线路图时另起一题：按给定组宽读完整编号，沿线查输出，补齐位数。不要把图题当 Feistel 轮。",
+  "question": "两位分组的非奇异变换，哪一排输出合格？",
+  "opts": [
+   "00、01、01、11",
+   "10、00、11、01",
+   "00、00、10、11"
+  ],
+  "ans": 1,
+  "why": "四个不同输入要对应四个不同输出。第二排正好把四种值各用一次。",
+  "focus": "54",
+  "frame": [
+   "把式子写在图旁",
+   "新左 = 旧右；新右 = 旧左 ⊕ F(旧右，本轮子密钥)",
+   "用两种箭头分别表示原样复制和参加运算。"
+  ]
+ },
+ {
+  "id": 5,
+  "lead": "2023 Q2b · 4 分",
+  "title": "定义题：怎样说清雪崩效应",
+  "verb": "Define / Discuss",
+  "tip": "交代固定量、改变量、观察量，再说它的意义。",
+  "scene": "为了学会数变化，先用假想的 8 位输出。甲是 1011 0010，乙是 0010 1110。它们相差几位？",
+  "steps": [
+   [
+    "说明比较条件",
+    "固定密钥，输入只改 1 位",
+    "若密钥和消息一起改，就无法说明变化来自哪一项。此处只讨论输入变化的传播。"
+   ],
+   [
+    "画差异标记",
+    "1011 0010 ⊕ 0010 1110 = 1001 1100",
+    "两个位置相同记 0，不同记 1。结果中有四个 1，所以汉明距离是 4。这里是短例，不是 AES 的实际输出。"
+   ],
+   [
+    "回到 AES",
+    "128 位输出，理想平均约 64 位变化",
+    "雪崩描述大量观察中的趋势。行移位把字节送到其他列，列混合让一列中多个位置相互影响；经过多轮，变化能传到更广的范围。"
+   ]
+  ],
+  "trap": "不要把 AES-256 理解成输出 256 位。256 是密钥位数，分组仍为 128 位。",
+  "question": "一次观察到 61 位不同，能否据此断言未出现雪崩效应？",
+  "opts": [
+   "不能",
+   "能，必须正好 64",
+   "能，至少要 128"
+  ],
+  "ans": 0,
+  "why": "一次样本不代表平均表现。解释题要写出统计含义，而不是规定每次固定改变几位。",
+  "focus": "6",
+  "frame": [
+   "用一句英文复述",
+   "With the key fixed, one changed input bit should affect about half the output bits on average.",
+   "圈出 on average，提醒自己说的是平均趋势。"
+  ]
+ },
+ {
+  "id": 6,
+  "lead": "拓展练习 · 三年未单列",
+  "title": "应用题：先画一张字段表",
+  "verb": "Compare / Choose",
+  "tip": "看哪些内容要隐藏，哪些内容要验证，再选处理方式。",
+  "scene": "校医院发一份报告。路由设备必须读到科室编号，只有接收者能读正文。若别人改了编号，系统也要发现。",
+  "steps": [
+   [
+    "标出可见范围",
+    "科室编号可读，正文保密",
+    "“可读”和“可以任意改”是两件不同的事。编号要公开，并不表示可以把它排除在完整性检查之外。"
+   ],
+   [
+    "分配字段",
+    "编号 → AAD；正文 → 加密输入",
+    "以 GCM 为例，附加认证数据 AAD 保持可见却参与认证。加密正文后得到密文和标签。同一密钥下，每条消息的 nonce 都要唯一。"
+   ],
+   [
+    "从接收端检查",
+    "验证成功才交付正文",
+    "接收者按同一格式提供编号、nonce、密文和标签。编号不同，验证也不会正常通过。使用成熟库的认证解密接口，不消费未验证的内容。"
+   ]
+  ],
+  "trap": "标签证明的是认证范围内的内容。要区分新旧报告，还需要协议核对序号等状态。",
+  "question": "哪一项既要让中间设备读，又要检测改动？",
+  "opts": [
+   "密钥",
+   "正文",
+   "作为 AAD 的科室编号"
+  ],
+  "ans": 2,
+  "why": "编号可见且受认证保护；密钥必须保密，正文按题意也不能公开。",
+  "focus": "-",
+  "frame": [
+   "先列数据清单",
+   "收件方要读的正文 → 加密；路由方也要读的编号 → 只认证。",
+   "最后补上接收端的处理：验证失败时不交付正文。"
+  ]
+ },
+ {
+  "id": 7,
+  "lead": "2024 Q2b(iii) · 4 分",
+  "title": "计算题：周期为什么少数一个数",
+  "verb": "Find / Compare",
+  "tip": "给种子标 0，列出状态，用重复状态的下标做减法。",
+  "scene": "2024 年题取种子 1、模数 32、增量 0。先用乘数 3 走一圈，再把乘数换成 5。",
+  "steps": [
+   [
+    "算前几项",
+    "1 → 3 → 9 → 27 → 17",
+    "每一步都是上一项乘 3，再除以 32 取余数。27 × 3 = 81，减去 64 只剩 17。种子 1 不是生成的第一个数。"
+   ],
+   [
+    "找到第一次回到起点",
+    "下标 0–9：1、3、9、27、17、19、25、11、1、3",
+    "下标 0 和 8 都是 1，中间没有更早重复。因此周期为 8。题目要前 9 个生成数，抄下标 1 至 9。"
+   ],
+   [
+    "对照另一行",
+    "下标 0–9：1、5、25、29、17、21、9、13、1、5",
+    "例如 25 × 5 = 125，除以 32 余 29。第一次回到 1 也是下标 8。因此数列不同，周期相同。"
+   ]
+  ],
+  "trap": "不是所有序列都从种子开始循环。若先走一段才进入循环，要减掉那一段。",
+  "question": "状态按下标 0 起依次为 9、6、2、4、6、2、4，周期是多少？",
+  "opts": [
+   "4",
+   "3",
+   "6"
+  ],
+  "ans": 1,
+  "why": "6 第一次出现在下标 1，再次出现在 4，周期 4 − 1 = 3。最初的 9 不在循环里。",
+  "focus": "31",
+  "frame": [
+   "画三行计算表",
+   "下标 n：0、1、2……　上行 a = 3　下行 a = 5",
+   "各行从种子重新开始。圈出第一对重复状态，用较大的下标减较小的下标。"
+  ]
+ },
+ {
+  "id": 8,
+  "lead": "2025 Q2c · 8 分",
+  "title": "画图题：箭头两端各用谁的钥匙",
+  "verb": "With the aid of a diagram",
+  "tip": "图里要有参与者、两把钥匙的归属，以及穿过信道的内容。",
+  "scene": "Alice 要把一封只有 Bob 能读的信发出去。题目只问保密传输，请先画两个人，再画两条不同的线。",
+  "steps": [
+   [
+    "标清方向",
+    "Alice ← Bob 的可信公钥 ← Bob",
+    "Bob 生成一对密钥，私钥只留在自己手里。Alice 需要确认拿到的公钥确属 Bob，不能只在图里画一把没有归属的钥匙。"
+   ],
+   [
+    "写出发送动作",
+    "Alice：明文 → Bob 公钥加密 → 密文",
+    "公开信道上传的是密文。箭头从 Alice 指向 Bob，箭头上写密文 C，不写 Bob 的私钥。"
+   ],
+   [
+    "写出接收动作",
+    "Bob：密文 → Bob 私钥解密 → 明文",
+    "收件人用配套私钥恢复消息。题目要求解释，图下再写一句：对外公开的是加密所需的公钥，解密私钥由接收者保管。"
+   ]
+  ],
+  "trap": "保密与署名的目标不同。要证明 Alice 发出了消息，还要另行验证 Alice 的签名或使用认证协议。",
+  "question": "如果收件人改成 Carol，应将哪一把公钥交给 Alice？",
+  "opts": [
+   "Alice 的",
+   "Bob 的",
+   "Carol 的"
+  ],
+  "ans": 2,
+  "why": "谁需要用自己的私钥阅读，发送方就使用谁的可信加密公钥。",
+  "focus": "56",
+  "frame": [
+   "画一条消息线",
+   "Alice：明文 → 用 Bob 公钥加密 → 密文 → 用 Bob 私钥解密 → 明文：Bob",
+   "在图上方另画公钥传递方向，不要画一条发送私钥的线。"
+  ]
+ },
+ {
+  "id": 9,
+  "lead": "拓展练习 · 三年未单列",
+  "title": "辨析题：公钥、证书、签名分别证明什么",
+  "verb": "Verify / Distinguish",
+  "tip": "把“这是谁的钥匙”和“文件是否匹配签名”分两句回答。",
+  "scene": "一份奖学金通知带有签名。软件说签名与提供的公钥匹配，但证书上写的是另一个机构。能直接当成学校通知吗？",
+  "steps": [
+   [
+    "确认预期身份",
+    "我等的是学校，不是任意机构",
+    "写出期望的签名者。若只看“有签名”，就遗漏了这把公钥是否属于目标机构的问题。"
+   ],
+   [
+    "核验证书",
+    "身份、用途、时间、信任链",
+    "证书把名称与公钥联系起来。还要检查用途、有效期、签发路径和规定的证书状态，不能只看姓名栏。"
+   ],
+   [
+    "核验文件",
+    "用确认过的公钥验证文件和签名",
+    "即便外部机构提供的公钥能验过这份签名，也不能据此把通知归给学校。只有身份和文件两项核对都满足，才能按相应信任策略接受。"
+   ]
+  ],
+  "trap": "别把“验签”写成“隐藏通知内容”。公开可读的通知也可以签名。",
+  "question": "学校在有效签名后改了通知日期，原签名能证明新版本吗？",
+  "opts": [
+   "不能",
+   "可以，只改了日期",
+   "可以，只要证书没过期"
+  ],
+  "ans": 0,
+  "why": "日期属于受签名保护的内容。改动后应对新版本重新签名。",
+  "focus": "-",
+  "frame": [
+   "按顺序追问",
+   "预期身份是谁？ → 证书是否可信且适用？ → 文件签名是否匹配？",
+   "任一项有问题，都不能直接给出“校方通知可信”的结论。"
+  ]
+ },
+ {
+  "id": 10,
+  "lead": "2023 Q2c · 10 分",
+  "title": "时序图：校园网认证的三个人",
+  "verb": "Draw / Explain",
+  "tip": "画三条竖线，时间从上到下。先确认每条箭头的起点和终点。",
+  "scene": "电脑尝试接入校园网。接入点能收到用户名，为什么不能马上让电脑上网？",
+  "steps": [
+   [
+    "写三列",
+    "终端 Peer　｜　接入点 Authenticator　｜　认证服务器",
+    "终端提出接入请求，接入点控制放行，服务器核验身份。这里采用后端 RADIUS 的课堂场景，终端不是直接给服务器发 RADIUS 消息。"
+   ],
+   [
+    "画请求与应答",
+    "终端 ← 身份请求；终端 → 身份响应 → 服务器",
+    "左侧用 EAPOL 承载认证消息。接入点把响应装入 Access-Request 发往后端。服务器可能返回挑战，接入点继续转发，挑战与响应可以重复。"
+   ],
+   [
+    "补上两种结局",
+    "服务器 → 接入点 → 终端",
+    "成功时后端发 Access-Accept，终端收到 EAP-Success，接入点按策略放行；失败时对应拒绝和 EAP-Failure，不开通正常访问。"
+   ]
+  ],
+  "trap": "用户名只是自报身份。EAP 是认证框架，不等于某一种固定的口令方法，也不取代访问网站时的 TLS。",
+  "question": "服务器还在发挑战，接入点此时该做什么？",
+  "opts": [
+   "看到用户名就放行",
+   "继续转发认证消息",
+   "替服务器决定认证成功"
+  ],
+  "ans": 1,
+  "why": "挑战说明本轮认证未结束。要等认证与授权结果再处理受控端口。",
+  "focus": "7",
+  "frame": [
+   "把箭头补全",
+   "终端 ← 请求 ← 接入点；终端 → 响应 → 接入点 → 服务器",
+   "服务器 → 接入点 → 终端：挑战可重复，最终写出成功与失败两种出口。"
+  ]
+ },
+ {
+  "id": 11,
+  "lead": "拓展练习 · 三年未单列",
+  "title": "情境题：检测到异常以后怎么办",
+  "verb": "Identify / Recommend",
+  "tip": "从看得见的事实出发，用可核对的结果结束。",
+  "scene": "备份服务器半夜出现大流量。有人说“肯定是泄露，已经有报警，应该没事”。这句话错在哪里？",
+  "steps": [
+   [
+    "先区分事实和推测",
+    "有告警 ≠ 已确认泄露",
+    "核对时间、目标地址、账号和计划任务，比较正常备份记录。需要额外证据才能判断是否有未经授权的数据传出。"
+   ],
+   [
+    "再区分发现和阻止",
+    "检测告警 ≠ 拦截成功",
+    "检测系统能记录异常。阻断是否生效，要看具体控制策略、执行日志和之后的流量。若确认风险仍在，按流程限制受影响主机的通信并保存证据。"
+   ],
+   [
+    "把整改写成可检查的结果",
+    "复核权限 → 恢复服务 → 再看日志",
+    "移除不需要的访问权限，核对正常备份能否成功，确认异常去向不再出现。验证既要覆盖安全目标，也要覆盖业务可用性。"
+   ]
+  ],
+  "trap": "只列防火墙、检测系统和备份没有回答“用来做什么”。为每一项措施写出对应的现象和验收条件。",
+  "question": "哪条记录最能直接支持“阻断确实生效”？",
+  "opts": [
+   "设备已经购买",
+   "收到一封告警邮件",
+   "有拒绝记录且后续核验流量停止"
+  ],
+  "ans": 2,
+  "why": "购买和告警都不等于执行，仍需查控制动作及其后果。",
+  "focus": "-",
+  "frame": [
+   "写成可检验的建议",
+   "发现____，暂不能确定____。先查____，再采取____，最后用____确认。",
+   "每个空都填案例里的对象，不要只抄工具名称。"
+  ]
+ },
+ {
+  "id": 12,
+  "lead": "2025 Q3a(i) · 4 分",
+  "title": "分类题：谁能进来，和账怎样组织",
+  "verb": "List / Distinguish",
+  "tip": "先圈英文名词。权限、数据结构、组成元素是三类不同问题。",
+  "scene": "一套由三家医院共同维护的系统，病历操作按时间打成批，后一个批次引用前一个批次的摘要。如何从同一描述答三种题？",
+  "steps": [
+   [
+    "问权限 Access",
+    "三家机构共同准入 → 联盟链",
+    "若问公有、私有、联盟，要分别写谁能加入、提交和确认。只说“大家都能读”不足以说明谁可以验证。"
+   ],
+   [
+    "问结构 Structure",
+    "链式结构、树形结构、有向无环图",
+    "这是按课件列举账本组织方式。传统区块链的典型结构是区块依次链接。题中后块引用前块摘要，就是识别线索。"
+   ],
+   [
+    "问组成 Elements",
+    "交易是一条操作，区块是一批，链是一串",
+    "一次授权更新是交易；一批交易连同元数据组成区块；按前后引用连接，形成有序历史。用这一笔操作串起三个词。"
+   ]
+  ],
+  "trap": "链可以由多家机构维护，区块内也能使用树。不同问题的答案可以同时成立，不要拿权限分类回答结构题。",
+  "question": "题目写 data structures，以下哪组最贴题？",
+  "opts": [
+   "链、树、DAG",
+   "公有、私有、联盟",
+   "轻节点、全节点、矿工"
+  ],
+  "ans": 0,
+  "why": "题目询问数据怎样组织。DAG 是沿箭头走不会回到原点的有向图。",
+  "focus": "57",
+  "frame": [
+   "英文题令辨认",
+   "Access 看谁能参与；Structure 看数据怎么排；Elements 看每个名词是什么。",
+   "同一系统可以同时是联盟链、用链式历史、块内用树。"
+  ]
+ },
+ {
+  "id": 13,
+  "lead": "2025 Q3a(iii) · 3 分",
+  "title": "画树题：一笔交易怎样连到根",
+  "verb": "Explain / Label",
+  "tip": "先说明每层代表什么，再指出根能证明什么、不能证明什么。",
+  "scene": "A、B、C、D 四笔交易按顺序放入同一区块。已知可信的根，想核对 C 是否在这批记录中。H 表示求摘要，左右顺序固定。",
+  "steps": [
+   [
+    "画叶子",
+    "A、B、C、D → hA、hB、hC、hD",
+    "先为每笔交易计算摘要，放在最下面。交易 C 的位置是第三个，不要把交易本身与其摘要混在一起。"
+   ],
+   [
+    "画两层合并",
+    "左支 hAB　右支 hCD　上面是根",
+    "将相邻摘要按顺序拼接后再取摘要。C 先和右边的 hD 汇合成 hCD，再把左支 hAB 放在 hCD 前面，计算上层的根。"
+   ],
+   [
+    "解释用途",
+    "对照可信根，核验包含关系",
+    "给定 C 和它的位置，只需相邻的 hD、另一支的 hAB，不需要重新拿到 A、B 的全文。是否得到合法授权是另一项检查。"
+   ]
+  ],
+  "trap": "若另问六层，按硬件计算、数据组织、网络传播、共识定序、合约执行、应用交互来写。简单转账可由内置规则处理，不必有通用合约层。",
+  "question": "要说明这个区块接在哪个区块后面，应该查看什么？",
+  "opts": [
+   "本块的交易数量",
+   "前一区块摘要引用",
+   "本块的 Merkle 根"
+  ],
+  "ans": 1,
+  "why": "块内包含关系看 Merkle 根；块和块怎样连接看前块引用。",
+  "focus": "59",
+  "frame": [
+   "在纸上从下往上画",
+   "底层 hA、hB、hC、hD　→　中层 hAB、hCD　→　顶层 Root",
+   "把 C 到根的路径描粗，在旁边标出需要的另外两个摘要。"
+  ]
+ },
+ {
+  "id": 14,
+  "lead": "2025 Q3b(ii) · 3 分",
+  "title": "计算题：先求总量，再验算题干",
+  "verb": "Calculate / Evaluate",
+  "tip": "按单轮概率反推全网算力，减去已知部分，最后检查非负和节点数。",
+  "scene": "三年题的数字很像，但不能套同一个答案。按课堂模型，单个节点的胜率等于它在总算力中的份额。",
+  "steps": [
+   [
+    "先算 2024",
+    "2 ÷ 10% = 20；20 − (2+5+6+3) = 4",
+    "N1 的算力是 2，胜率为 0.10，因此总算力为 20。已给四项合计 16，剩下的 x 是 4。代回 2 ÷ 20 正好为 10%。"
+   ],
+   [
+    "对照 2023",
+    "2 ÷ 20% = 10；10 − 16 = −6",
+    "已知部分就比推算出的总量大。算力不能为负，所以原条件没有可行解。另一种写法：即使 x 为零，最大胜率也只有 12.5%。"
+   ],
+   [
+    "说明 2025 假设",
+    "按列出的四项：20 − (2+5+2) = 11",
+    "原卷写五个节点，却仅给四项。若确有第五项 y，就只能写 x + y = 11。按四项算，最大占比为 11/20，即 55%，要讨论集中风险而非断言已经作恶。"
+   ]
+  ],
+  "trap": "负数提示条件冲突；未知数太多提示信息不足。这是两种不同结论。保留原数并明确写出假设。",
+  "question": "某节点算力为 3，胜率为 15%，其他节点算力总和是多少？",
+  "opts": [
+   "20",
+   "23",
+   "17"
+  ],
+  "ans": 2,
+  "why": "先算全网 3 ÷ 0.15 = 20，再减去节点自己的 3。题目问的是其他节点之和。",
+  "focus": "62",
+  "frame": [
+   "三行列式",
+   "总量 = 已知节点算力 ÷ 该节点胜率；未知量 = 总量 − 所有已知算力之和。",
+   "最后代回原式，看概率是否一致、结果是否非负、题目有没有漏列节点。"
+  ]
+ },
+ {
+  "id": 15,
+  "lead": "2024 Q4a(i) · 3 分",
+  "title": "比较题：分片、链下和扩大区块",
+  "verb": "Compare / Explain why",
+  "tip": "先写什么工作被改变，再写收益和新增的代价。",
+  "scene": "假设一个区块可放 1,200 笔交易，平均 6 秒出一个块。业务高峰排队时，三种扩容方式分别解决什么？",
+  "steps": [
+   [
+    "定基准",
+    "1,200 笔 ÷ 6 秒 = 200 笔/秒",
+    "这是满载平均吞吐量。扩大区块相当于每车多装人，代价是传输和验证负担变大。出块间隔未必变短。"
+   ],
+   [
+    "看分片",
+    "不同组并行处理不同批次",
+    "把节点分成多个组，减少每个节点处理所有交易的压力。跨组转账还要协调，组间负载也可能不均匀，所以不能直接断言速度翻倍。"
+   ],
+   [
+    "看链下",
+    "多次中间更新 → 较少的链上结算",
+    "双方在链下确认多次小额变动，再把必要结果提交主链。同样的区块空间可以服务更多业务，但还要处理争议与可用性问题。"
+   ]
+  ],
+  "trap": "吞吐量是每秒处理多少笔，确认延迟是一笔交易等多久。用“提高效率”概括两者容易丢失题意。",
+  "question": "两家店一天记账 80 次，最后只把一次净额结算交到主链，最像哪种方法？",
+  "opts": [
+   "链下处理",
+   "扩大区块",
+   "分片"
+  ],
+  "ans": 0,
+  "why": "减少的是上链次数，并没有把所有验证者分组，也没有改变单块大小。",
+  "focus": "42",
+  "frame": [
+   "比较题的句型",
+   "分片减少重复工作，代价是跨片协调；链下减少上链次数，代价是结算与争议处理。",
+   "把“更快”具体写成总处理量提高，或某笔交易等待时间减少。"
+  ]
+ },
+ {
+  "id": 16,
+  "lead": "2025 Q4b(iii) · 3 分",
+  "title": "时序图：Paxos 两轮消息怎样画",
+  "verb": "Draw / Indicate",
+  "tip": "把提议者、接受者和学习者写在图顶端。每一阶段都要标出多数派条件。",
+  "scene": "三个接受者 A、B、C 共同选日期。A 和 B 已接受编号 4 的“周五”。新提议者想用编号 7 改成“周六”，可以吗？",
+  "steps": [
+   [
+    "准备阶段",
+    "提议者 → 接受者：Prepare(7)",
+    "B 和 C 返回 Promise，承诺不再接受更低编号的提案，并各自报告已接受的最高编号记录。B 报告 (4, 周五)，C 没有旧记录。两人已经构成多数。"
+   ],
+   [
+    "选择值",
+    "在回复里选已接受编号最高的值",
+    "新编号是 7，但值要沿用“周五”。只有多数回复都没有旧的已接受记录时，提议者才可以自选。承诺还不是接受。"
+   ],
+   [
+    "接受阶段",
+    "Accept(7, 周五) → 多数 Accepted → 学习者",
+    "向接受者发送请求。当多数接受同一提案，值即被选定。学习者获知结果。新旧两个多数集合在 B 相交，旧决定得以延续。"
+   ]
+  ],
+  "trap": "“三个角色”不等于“三个提案字段”。课件写 Accept(n,v)，编号和值是两项数据。原卷“三项”措辞有歧义，说明消息动作与两项数据，不臆造字段。",
+  "question": "新提议者收到两个 Promise，就能直接宣布新的提案被接受吗？",
+  "opts": [
+   "能，已经过半",
+   "不能，还缺第二阶段的接受",
+   "只看编号大小"
+  ],
+  "ans": 1,
+  "why": "Promise 是准备阶段的承诺。判定提案是否被选定，要看是否已有多数接受同一提案。",
+  "focus": "69",
+  "frame": [
+   "两轮消息写法",
+   "第一轮：Prepare → Promise（多数）；第二轮：Accept → Accepted（多数）。",
+   "在两轮之间写上“看回复中编号最高的已接受值”，最后连到 Learner。"
+  ]
+ },
+ {
+  "id": 17,
+  "lead": "2025 Q4a(ii) · 3 分",
+  "title": "门槛题：问总人数、诚实人数还是票数",
+  "verb": "Calculate / Justify",
+  "tip": "先把题目中的名词写在数字旁边。总副本数记 n，允许的任意故障数记 f。",
+  "scene": "给出 3 个可能任意出错的副本、6 个诚实副本。经典 PBFT 能否保证容忍这些故障？这里看的是协议保证，不是某一次是否碰巧成功。",
+  "steps": [
+   [
+    "先看故障类型",
+    "停机不回话；拜占庭可能给不同人不同答复",
+    "单纯停止与发送矛盾信息不同。后者不能只套普通过半规则。本例要按拜占庭故障计算。"
+   ],
+   [
+    "算现有与所需",
+    "现有 n = 3 + 6 = 9；至少需要 3 × 3 + 1 = 10",
+    "先用 n ≥ 3f + 1 比较。9 小于 10，因此不能保证容忍 3 个任意故障。固定故障数，至少还差 1 个诚实副本。"
+   ],
+   [
+    "换成另一种问法",
+    "若 f = 2，最小总数 7，最少诚实数 5",
+    "2023 问最少合法节点，必须从 7 中减去 2。最小配置下，两组各 5 票在 7 人中至少交叠 3 人，其中至少 1 人诚实。"
+   ]
+  ],
+  "trap": "最少诚实人数与最小配置的提交法定数碰巧都是 2f + 1，含义不同。客户端等回复时也不能直接照搬。",
+  "question": "若有 10 个副本，按这个门槛最多保证容忍多少个任意故障？",
+  "opts": [
+   "4",
+   "2",
+   "3"
+  ],
+  "ans": 2,
+  "why": "从 10 ≥ 3f + 1 得 f ≤ 3。检查 3 × 3 + 1 = 10，正好满足。",
+  "focus": "66",
+  "frame": [
+   "判断题的句型",
+   "已知 f = ____，现有 n = ____，至少需要 3f + 1 = ____，故能／不能保证。",
+   "若问合法节点，最后再减故障数。若给总人数，最多为 ⌊(n − 1)/3⌋。"
+  ]
+ },
+ {
+  "id": 18,
+  "lead": "2025 Q4c(iv) · 5 分",
+  "title": "设计题：从频谱申请写到主用户回归",
+  "verb": "Design / Evaluate",
+  "tip": "按参与者、授权、共识、现场处置、风险验证五个要点串成一条流程。",
+  "scene": "校园里几个实验室临时借用空闲频段。谁能先用？两个实验室同时申请怎么办？主用户回来时，账本还没确认怎么办？",
+  "steps": [
+   [
+    "画出参与者",
+    "主用户 PU 优先；次用户 SU 只能有条件借用",
+    "终端感知空闲情况，并提交地点、频段、时段和功率。许可网关检查身份和感知报告。不要把临时使用权写成频段所有权。"
+   ],
+   [
+    "说明如何防冲突",
+    "四个许可网关确认顺序 → 合约检查重叠申请",
+    "示例假定最多一个拜占庭故障，4 ≥ 3 × 1 + 1，可选 PBFT。按确定的顺序检查同一地区、时间和频段的冲突，记录许可、到期与结算。"
+   ],
+   [
+    "补齐风险闭环",
+    "漏检主用户 → 可能造成干扰 → 本地及时停发",
+    "示例评为可能性中、影响高。用多点感知和保守退出规则降低风险；演练主用户回归，记录退出用时及误判，再复评。链上记录不能替代实时保护。"
+   ]
+  ],
+  "trap": "题目要求风险管理时，写“存在风险”只是开始。还要有评估依据、控制措施和能观察的复测结果。",
+  "question": "许可尚未过期，但主用户已回来，先做什么？",
+  "opts": [
+   "本地及时停发或切换",
+   "等待账本确认",
+   "等许可自然过期"
+  ],
+  "ans": 0,
+  "why": "现场优先保护主用户，退出事件可以随后记账。不能把共识延迟转嫁给无线保护。",
+  "focus": "73",
+  "frame": [
+   "写五个动作",
+   "感知空闲 → 提交申请 → 确认顺序并检查冲突 → 有条件使用 → 主用户回归时及时退出",
+   "题目还问风险时，在每个动作旁写出一个可能失败的地方和验证方法。"
+  ]
+ }
+];
+function guidedLesson(i){
+ const d=drills[i-1],qs=Q.filter(q=>q.l===i);
+ return `<section class="coach"><div class="courseMeta"><b>${d.lead} · 练习示例</b><span>${d.verb}</span></div>
+ <h2>${d.title}</h2><p class="readCue">${d.tip}</p>
+ <div class="casePrompt"><b>先读题</b><p>${d.scene}</p></div>
+ <div class="coachSteps">${d.steps.map(([a,b,c],j)=>`<details ${j===0?'open':''}><summary><span>${j+1}</span>${a}</summary><div><b>${b}</b><p>${c}</p></div></details>`).join('')}</div>
+ <details class="sketch"><summary>${d.frame[0]} · 看答题写法</summary><b>${d.frame[1]}</b><p>${d.frame[2]}</p>${[10,16,18].includes(i)?blocks(L[i-1].b.filter(s=>s.startsWith("~"))):""}</details>
+ <p class="caseTrap"><b>注意区分</b>　${d.trap}</p>
+ <div class="drillQuiz"><small>换个条件试一题 · 不计入自测本</small><h4>${d.question}</h4>
+ ${d.opts.map((x,j)=>`<button type="button" data-coach="${j}" data-lesson-no="${i}" aria-pressed="false"><span>${'ABC'[j]}</span>${x}</button>`).join('')}
+ <p role="status"></p></div>
+ <div class="courseMeta"><a href="#lesson/${i}/full">读完整原理 →</a><a href="信息安全_复习笔记.pdf#page=${58+i}" target="_blank">看本页笔记 ↗</a></div>
+ ${i===3?'<p><a href="#lesson/3/101">打开 Playfair 方阵，逐对看字母的位置 →</a></p>':''}
+ ${qs.length?`<h3>回到原卷</h3><small>下面是原卷小问；上面的带练含改编示例，非官方答案。</small>
+ ${[2023,2024,2025].map(y=>{const a=qs.filter(q=>q.y===y);return a.length?`<div class="paperLine"><b>${y}</b><div>${a.map(q=>`<a href="#q/${q.id}" title="${q.t}">Q${q.n} · ${q.m} 分</a>`).join('')}</div></div>`:''}).join('')}`:'<p>本讲用于补齐基础，三年试卷未单独设问。先做随堂练习即可。</p>'}
+ <div class="linksBrief"><a href="#lesson/${i}/test">做随堂练习 →</a>${i<18?`<a href="#lesson/${i+1}/guide">下一讲带练 →</a>`:''}</div></section>`
+}
+app.addEventListener('click',e=>{
+ const b=e.target.closest('button[data-coach]');if(!b)return;
+ const q=b.closest('.drillQuiz'),d=drills[+b.dataset.lessonNo-1],ok=+b.dataset.coach===d.ans;
+ q.querySelectorAll('button').forEach(x=>{x.setAttribute('aria-pressed',String(b===x));x.classList.toggle('right',+x.dataset.coach===d.ans)});
+ q.querySelector('[role=status]').textContent=(ok?'答对了。':'应选 '+('ABC'[d.ans])+'。')+d.why
+});
+function paperSpan(q){
+ if(q.id===4||q.id===5)return pdf(q.y,2,'线路图 p.2')+pdf(q.y,3,'题目 p.3');
+ if(q.id>=24&&q.id<=26)return pdf(q.y,1,'背景 p.1')+pdf(q.y,2,'要求 p.2');
+ if(q.id===49)return pdf(q.y,4,'题目 p.4')+pdf(q.y,5,'续页 p.5');
+ return pdf(q.y,q.p,'试卷 p.'+q.p)
+}
+function coachLaunch(i){return `<a class="guideLink" href="#lesson/${i}/guide"><span><small>${drills[i-1].lead}</small>${drills[i-1].title}</span><b>分步做 →</b></a>`}
 function simpleLesson(i){
  const d=quickData[i-1];
  return `<section class="simp"><h2>${d.q}</h2><p class="take">${d.core.replace(/换值 → 移行 → 混列 → 加轮密钥/,"<span style='display:inline-block;max-width:100%'>换值 → 移行 → 混列 → 加轮密钥</span>")}</p>
@@ -1759,23 +2547,23 @@ function simpleLesson(i){
  <p class="pit"><b>别混淆</b>${d.trap}</p>
  <section class="tryOne"><small>合上笔记，试一题</small><p>${d.test}</p><details><summary>看答案与理由</summary><p>${d.answer}</p></details></section>
  ${i>=3&&i<=8?`<h3>选一个原理，跟着算</h3><div class="miniLinks">${cipherNotes.filter(x=>x.l===i).map(x=>`<a href="#lesson/${i}/${x.id}">${shortKey(x)[0]} <span>→</span></a>`).join('')}</div>`:''}
- <div class="linksBrief"><a href="#lesson/${i}/full">读完整讲义 →</a><a href="#lesson/${i}/test">做本讲练习 →</a></div></section>`
+ ${coachLaunch(i)}<div class="linksBrief"><a href="#lesson/${i}/full">读完整讲义 →</a><a href="#lesson/${i}/test">做本讲练习 →</a></div></section>`
 }
 function lessonBar(i,mode){
- return `<div class="lessonBar">${[['','简明版'],['full','完整讲义'],['test','随堂练习']].map(([key,name])=>`<a href="#lesson/${i}${key?'/'+key:''}" ${key===mode?'aria-current="page"':''}>${name}</a>`).join('')}</div>`
+ return `<div class="lessonBar">${[['','简明版'],['guide','考点带练'],['full','完整讲义'],['test','随堂练习']].map(([key,name])=>`<a href="#lesson/${i}${key?'/'+key:''}" ${key===mode?'aria-current="page"':''}>${name}</a>`).join('')}</div>`
 }
 const briefDownload=`<div class="briefDL"><a href="信息安全_一讲一页.pdf" target="_blank" rel="noopener">一讲一页 · PDF ↗</a><a href="信息安全_一讲一页.md" download>Markdown ↓</a></div>`;
-function lesson(i,tab){const mode=tab==="test"?"test":tab?"full":"";let l=L[i-1]; db.last=i;save();let related=Q.filter(q=>q.l==i),task=toolFor[i];
-return `<div class="layout read"><article class="panel"><a class="back" href="#home">← 学习路线　/　${stages[phase(i)]}</a>${head(n2(i)+"　·　"+l.en,l.t,mode==="full"?l.intro:"")}${lessonBar(i,mode)}${mode===""?simpleLesson(i):mode==="full"?`${i<=2?deepMenu(i):""}${cipherGuide(i)}${i>=3&&i<=8?"<h3>本讲速记与复习</h3>":""}${blocks(l.b)}${X[i]?'<details class="extra"><summary>讲义加练　·　'+X[i].t+'</summary>'+blocks(X[i].b)+'</details>':''}
+function lesson(i,tab){const mode=tab==="guide"?"guide":tab==="test"?"test":tab?"full":"";let l=L[i-1]; db.last=i;save();let related=Q.filter(q=>q.l==i),task=toolFor[i];
+return `<div class="layout read"><article class="panel"><a class="back" href="#home">← 学习路线　/　${stages[phase(i)]}</a>${head(n2(i)+"　·　"+l.en,l.t,mode==="full"?l.intro:"")}${lessonBar(i,mode)}${mode==="guide"?guidedLesson(i):mode===""?simpleLesson(i):mode==="full"?`${coachLaunch(i)}${i<=2?deepMenu(i):""}${cipherGuide(i)}${i>=3&&i<=8?"<h3>本讲速记与复习</h3>":""}${blocks(l.b)}${X[i]?'<details class="extra"><summary>讲义加练　·　'+X[i].t+'</summary>'+blocks(X[i].b)+'</details>':''}
  ${i<=2?deepBody(i):""}<details class="gloss"><summary>术语没看懂？展开查阅</summary>${gloss(i)}</details><div class="refs">${citations(l)}</div>${task?`<a class="btn" href="#lab/${task}">换一组数字练习　→</a>`:''}
 `:`${task?`<a class="btn" href="#lab/${task}">计算练习 →</a>`:""}<h3>合上讲义，试着答</h3><a class="tag" href="#practice/l${i}">本讲记忆小测 · 3 道新题 →</a>${T.filter(t=>t.l==i).map(t=>test(t)).join('')}`}
  <div class="spread"><button class="btn" data-done="${i}">${db.done.includes(i)?'✓ 已学完 · 撤销':'标记为已学完'}</button><a href="${i<18?'#lesson/'+(i+1):'#quiz'}">${i<18?'下一讲':'综合自测'} →</a></div></article>
  <aside><div class="panel asideNotes"><div class="briefDL"><a target="_blank" href="信息安全_一讲一页.pdf#page=${i+1}">本讲简明笔记 ↗</a><a href="信息安全_复习笔记.pdf#page=${i===1?3:i===2?7:i+14}" target="_blank">详版 PDF ↗</a></div></div><div class="panel"><h3>讲次导航</h3><div class="jump">${L.map(z=>`<a title="${z.t}" href="#lesson/${z.id}" class="${i==z.id?'active':db.done.includes(z.id)?'checked':''}">${n2(z.id)}</a>`).join('')}</div></div>
- <div class="panel"><h3>相关真题 · ${related.length}</h3>${related.map(short).join('')||'<p>三套卷没有单独设问。可用本讲自测检验理解。</p>'}</div></aside></div>`}
+ <div class="panel"><h3>相关真题 · ${related.length}</h3>${related.map(short).join('')||'<p>三套卷未单独设问。带练是补基础的应用例题。</p>'}</div></aside></div>`}
 function card(q,open=false){let dg=q.n=='2c'&&q.y==2023?'eap':q.t.includes('画')&&q.l==16?'pax':q.n.startsWith('4c')&&q.m==5?'cr':'';
 return `<section class="panel question"><div class="spread"><small>${q.y}　/　Q${q.n}　 ·　${q.m} 分</small><button data-book="${q.id}">${db.saved.includes(q.id)?'★ 已收藏':'☆ 收藏'}</button></div><h3>${q.t}</h3>
  <details><summary>给我提示</summary><p>${q.h}</p></details><details ${open?'open':''}><summary>${q.t.includes('概念复习')?'概念说明':'查看参考解析'}</summary>${dg?'<div class=diagram>'+G[dg]+'</div>':''}<p>${q.a}</p>${blocks(q.supp||[])}</details>
- <div class="refs">${deepFor(q)}${examTargets[q.id]?`<a class="tag" href="#lesson/${q.l}/${examTargets[q.id]}">对应考点 · 分步讲解 →</a>`:""}<a href="#lesson/${q.l}" class="tag">${n2(q.l)}　${L[q.l-1].t} →</a>${pdf(q.y,q.p,'试卷 p.'+q.p)}${toolFor[q.l]?`<a class="tag" href="#lab/${toolFor[q.l]}">计算练习 →</a>`:''}</div></section>`}
+ <div class="refs">${deepFor(q)}${examTargets[q.id]?`<a class="tag" href="#lesson/${q.l}/${examTargets[q.id]}">对应考点 · 分步讲解 →</a>`:""}<a href="#lesson/${q.l}" class="tag">${n2(q.l)}　${L[q.l-1].t} →</a>${paperSpan(q)}<a href="#lesson/${q.l}/guide" class="tag">本讲带练 →</a>${toolFor[q.l]?`<a class="tag" href="#lab/${toolFor[q.l]}">计算练习 →</a>`:''}</div></section>`}
 function tabs(items,base,current){return `<div class="tabs">${items.map(([k,name])=>`<a href="#${base}/${k}" class="${String(current)==String(k)?'active':''}">${name}</a>`).join('')}</div>`}
 function exam(y='2025',g='all'){
  let qs=Q.filter(q=>(y=='saved'?db.saved.includes(q.id):q.y==y)&&(g=='all'||q.n[0]==g));
@@ -1818,7 +2606,7 @@ function recalc(){
 function refs(){
  return head('LIBRARY　/　课程原件','资料库','17 份讲义共 731 页。S 为信息安全，B 为区块链；按本地文件名编号。所有页码指 PDF 顺序页，可能与页脚不同。')+
  `<details class="extra"><summary>三卷分值对照与常见英文题令</summary>${blocks(['%题目|2023 年|2024 年|2025 年','%Q1|CIA 15 · Playfair 10|医疗风险 20 · 列换位 5|六列风险表 20 · 逆换位 5','%Q2|替换 11 · 雪崩 4 · EAP 10|Feistel 7 · LCG 13 · 非奇异 5|Feistel 9 · 替换 8 · 公钥 8','%Q3|账本 9 · 共识 16|账本 9 · 共识 16|结构 14 · 共识 11','%Q4|Paxos 6 · 故障和链下 8 · CR 11|扩容和 Paxos 9 · PBFT 5 · CR 11|PBFT 5 · 扩容和 Paxos 9 · CR 11','State / List：准确列名。Explain：写机制与直接作用。Justify：给结论和题干证据。Analyse：说明条件、影响和代价。','Calculate：列式、代入、单位、反验。Draw：画角色、箭头、消息与终点。Design：说明参与者、规则、异常情形和评估方式。'])}</details>
- <h3>简明笔记 · 一讲一页</h3>${briefDownload}<h3>详细笔记 · 含三年真题解析</h3><div class="briefDL"><a href="信息安全_复习笔记.pdf">完整讲义 · PDF ↗</a><a href="信息安全_复习笔记.md" download>Markdown ↓</a></div>
+ <h3>简明笔记 · 一讲一页</h3>${briefDownload}<h3>详细笔记 · 第 58 页起是带练目录与例题</h3><div class="briefDL"><a href="信息安全_复习笔记.pdf#page=58">打开带练目录 · PDF ↗</a><a href="信息安全_复习笔记.md" download>Markdown ↓</a></div>
  <div class="panel sources">${Object.keys(S).map(k=>`<div>${pdf(k,1,k)} <span>${S[k][0]}</span><small>${S[k][1]} 页</small></div>`).join('')}</div><h3>材料说明</h3><p>试卷年份取自文件名。2024 文件封面日期未填，末尾未见独立公式页。2023 Q1(b) 两问仅提供概念复习。PoW、TPS 与 Paxos 表述差异见第 14–16 讲及对应真题。在线补充来源列在相关讲次末尾，主要内容无需联网。</p>`}
 function render(){
  let [page,a,g]=location.hash.slice(1).split('/');
@@ -1842,7 +2630,7 @@ app.onclick=e=>{
 app.oninput=e=>{if(e.target.closest('.fields'))recalc()};
 function search(){let w=$('#term').value.trim().toLowerCase(),has=s=>s.toLowerCase().includes(w);
  let hits=L.filter(l=>has([l.t,l.en,l.intro,JSON.stringify(quickData[l.id-1]),...l.b,...(X[l.id]?.b||[])].join(' '))).map(l=>`<a class="short" href="#lesson/${l.id}${w&&!has(l.t+l.en+JSON.stringify(quickData[l.id-1]))?"/full":""}">${n2(l.id)}　${l.t}<small>${l.en}</small></a>`);
- if(w)hits.push(...cipherNotes.filter(x=>has([x.t,...shortKey(x),...x.b,x.q,x.a,...(examSteps[x.id]||[]),x.id===101?"建表 分对 字母对 方阵 矩形 关键词 LETTER HELLO 重复字母 补位 换行 同列 同行":""].join(" "))).map(cipherLink));if(w)hits.push(...foundation.filter(x=>has(x.t+x.b.join(' '))).map(deepLink));if(w)hits.push(...Q.filter(q=>has(q.y+' Q'+q.n+' '+q.t+q.a)).map(short));$('#results').innerHTML=hits.join('')||'<p>没有匹配项，试试更短的关键词。</p>'}
+ if(w)hits.push(...drills.filter(d=>has([d.title,d.verb,d.scene,d.tip,d.trap,...d.steps.flat(),d.question,d.why].join(' '))).map(d=>`<a class="short" href="#lesson/${d.id}/guide"><small>${n2(d.id)} · 考点带练</small>${d.title}</a>`));if(w)hits.push(...cipherNotes.filter(x=>has([x.t,...shortKey(x),...x.b,x.q,x.a,...(examSteps[x.id]||[]),x.id===101?"建表 分对 字母对 方阵 矩形 关键词 LETTER HELLO 重复字母 补位 换行 同列 同行":""].join(" "))).map(cipherLink));if(w)hits.push(...foundation.filter(x=>has(x.t+x.b.join(' '))).map(deepLink));if(w)hits.push(...Q.filter(q=>has(q.y+' Q'+q.n+' '+q.t+q.a)).map(short));$('#results').innerHTML=hits.join('')||'<p>没有匹配项，试试更短的关键词。</p>'}
 $('#term').oninput=search;$('#search').onclick=()=>{$('dialog').showModal();$('#term').value='';search();$('#term').focus()};
 $('#close').onclick=()=>$('dialog').close();$('#results').onclick=e=>{const a=e.target.closest('a');if(a){$('dialog').close();if(a.hash===location.hash&&a.hash.startsWith('#lesson/'))openDeep(a.hash.split('/')[2])}};
 document.onkeydown=e=>{if(e.key=='/'&&!e.target.matches('input,textarea,select')){e.preventDefault();$('#search').click()}};
